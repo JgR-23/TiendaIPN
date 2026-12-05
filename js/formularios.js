@@ -1,22 +1,13 @@
 'use strict';
 
-const KEY_PRODUCTOS = 'ipn_productos';
-const KEY_OFERTAS = 'ipn_ofertas';
 const MAX_IMAGEN_BYTES = 2 * 1024 * 1024;
-const TIPOS_IMAGEN = ['image/jpeg', 'image/png'];
+const TIPOS_IMAGEN = ['image/jpeg', 'image/png', 'image/webp'];
 const moneda = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
 
 const $ = (id) => document.getElementById(id);
 
-function leer(clave) {
-  try { return JSON.parse(localStorage.getItem(clave)) || []; }
-  catch { return []; }
-}
-
-function guardar(clave, datos) {
-  try { localStorage.setItem(clave, JSON.stringify(datos)); return true; }
-  catch { return false; }
-}
+let categoriasCache = [];
+let productosCache = [];
 
 const reglas = {
   codigo(v) {
@@ -24,7 +15,7 @@ const reglas = {
     if (!/^[A-Za-z0-9-]{3,12}$/.test(v)) {
       return 'Usa de 3 a 12 caracteres: letras, números o guion, sin espacios.';
     }
-    const repetido = leer(KEY_PRODUCTOS).some((p) => p.codigo.toLowerCase() === v.toLowerCase());
+    const repetido = productosCache.some((p) => p.codigo.toLowerCase() === v.toLowerCase());
     return repetido ? 'Ya existe un producto con ese código.' : '';
   },
 
@@ -55,6 +46,14 @@ const reglas = {
     return '';
   },
 
+  tallas() {
+    return '';
+  },
+
+  colores() {
+    return '';
+  },
+
   descripcion(v) {
     if (!v) return 'La descripción es obligatoria.';
     if (v.length < 10) return `Escribe al menos 10 caracteres (llevas ${v.length}).`;
@@ -69,7 +68,7 @@ const reglas = {
   },
 
   producto(v) {
-    if (leer(KEY_PRODUCTOS).length === 0) return 'Primero registra un producto en el formulario 1.';
+    if (productosCache.length === 0) return 'Primero registra un producto en el formulario 1.';
     return v ? '' : 'Selecciona un producto.';
   },
 
@@ -136,13 +135,12 @@ function calcularPrecioOferta(precio, descuento) {
   return Math.round(precio * (100 - descuento)) / 100;
 }
 
-/* Muestra en pantalla lo que se acaba de registrar */
 function mostrarResultado(contenedor, titulo, imagen, nombreProducto, filas) {
   const h3 = document.createElement('h3');
   h3.textContent = titulo;
 
   const img = new Image();
-  img.src = imagen;
+  img.src = `../${imagen}`;
   img.alt = `Imagen de ${nombreProducto}`;
 
   const lista = document.createElement('dl');
@@ -158,32 +156,8 @@ function mostrarResultado(contenedor, titulo, imagen, nombreProducto, filas) {
   contenedor.hidden = false;
 }
 
-function comprimirImagen(archivo, ladoMax = 600) {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(archivo);
-    const img = new Image();
-    img.onload = () => {
-      const escala = Math.min(1, ladoMax / Math.max(img.width, img.height));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(img.width * escala);
-      canvas.height = Math.round(img.height * escala);
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      URL.revokeObjectURL(url);
-      resolve(canvas.toDataURL('image/jpeg', 0.8));
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error('El archivo no es una imagen válida.'));
-    };
-    img.src = url;
-  });
-}
-
-
 const formProducto = $('form-producto');
+const selCategoria = $('categoria');
 const camposProducto = ['codigo', 'nombre', 'categoria', 'precio', 'existencia', 'descripcion', 'imagen'].map($);
 const descripcion = $('descripcion');
 const contador = $('contador');
@@ -212,6 +186,7 @@ $('imagen').addEventListener('change', (e) => {
     vistaPrevia.hidden = false;
   }
 });
+
 vistaPrevia.addEventListener('error', () => {
   limpiarVistaPrevia();
   mostrarError($('imagen'), 'El archivo no es una imagen válida.');
@@ -230,34 +205,34 @@ formProducto.addEventListener('submit', async (e) => {
 
   const boton = formProducto.querySelector('button[type="submit"]');
   boton.disabled = true;
-  try {
-    const producto = {
-      codigo: $('codigo').value.trim(),
-      nombre: $('nombre').value.trim(),
-      categoria: $('categoria').value,
-      precio: Number($('precio').value),
-      existencia: Number($('existencia').value),
-      descripcion: descripcion.value.trim(),
-      imagen: await comprimirImagen($('imagen').files[0]),
-    };
 
-    const productos = leer(KEY_PRODUCTOS);
-    productos.push(producto);
-    if (!guardar(KEY_PRODUCTOS, productos)) {
-      throw new Error('No hay espacio de almacenamiento en el navegador.');
+  try {
+    const respuesta = await fetch('../php/guardar_producto.php', {
+      method: 'POST',
+      body: new FormData(formProducto),
+    });
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok || !datos.ok) {
+      throw new Error(datos.mensaje || 'Error al guardar el producto.');
     }
 
-    mostrarResultado($('resultado-producto'), 'Producto registrado', producto.imagen, producto.nombre, [
-      ['Código', producto.codigo],
-      ['Nombre', producto.nombre],
-      ['Categoría', producto.categoria],
-      ['Precio', moneda.format(producto.precio)],
-      ['Existencia', `${producto.existencia} pzas.`],
-      ['Descripción', producto.descripcion],
-    ]);
+    const p = datos.producto;
+    const filas = [
+      ['Código', p.codigo],
+      ['Nombre', p.nombre],
+      ['Categoría', p.categoria],
+      ['Precio', moneda.format(p.precio)],
+      ['Existencia', `${p.existencia} pzas.`],
+      ['Descripción', p.descripcion],
+    ];
+    if (p.tallas) filas.push(['Tallas', p.tallas]);
+    if (p.colores) filas.push(['Colores', p.colores]);
+
+    mostrarResultado($('resultado-producto'), 'Producto registrado', p.imagen, p.nombre, filas);
 
     formProducto.reset();
-    llenarSelectProductos();
+    await cargarDatosFormularios();
   } catch (err) {
     mostrarResumen(resumen, `No se pudo guardar el producto. ${err.message}`);
   } finally {
@@ -266,7 +241,6 @@ formProducto.addEventListener('submit', async (e) => {
 });
 
 formProducto.addEventListener('reset', () => {
-  // El reset del navegador ocurre después de este evento; limpiamos en el siguiente ciclo.
   setTimeout(() => {
     camposProducto.forEach(limpiarCampo);
     contador.textContent = `0/${descripcion.maxLength}`;
@@ -275,7 +249,6 @@ formProducto.addEventListener('reset', () => {
   }, 0);
 });
 
-
 const formOferta = $('form-oferta');
 const selProducto = $('oferta-producto');
 const inpDescuento = $('oferta-descuento');
@@ -283,23 +256,45 @@ const camposOferta = [selProducto, inpDescuento];
 
 conectar(camposOferta);
 
-function llenarSelectProductos() {
-  const productos = leer(KEY_PRODUCTOS);
-  const actual = selProducto.value;
+function llenarSelectCategorias() {
+  const actual = selCategoria.value;
+  selCategoria.replaceChildren(new Option('Selecciona una categoría', ''));
+  categoriasCache.forEach((c) => {
+    selCategoria.add(new Option(c.nombre, String(c.id_categoria)));
+  });
+  selCategoria.value = categoriasCache.some((c) => String(c.id_categoria) === actual) ? actual : '';
+}
 
+function llenarSelectProductos() {
+  const actual = selProducto.value;
   selProducto.replaceChildren(
-    new Option(productos.length ? 'Selecciona un producto' : 'No hay productos registrados', '')
+    new Option(productosCache.length ? 'Selecciona un producto' : 'No hay productos registrados', '')
   );
-  productos.forEach((p) => {
+  productosCache.forEach((p) => {
     selProducto.add(new Option(`${p.codigo} — ${p.nombre} (${moneda.format(p.precio)})`, p.codigo));
   });
-  selProducto.value = productos.some((p) => p.codigo === actual) ? actual : '';
-  $('aviso-sin-productos').hidden = productos.length > 0;
+  selProducto.value = productosCache.some((p) => p.codigo === actual) ? actual : '';
+  $('aviso-sin-productos').hidden = productosCache.length > 0;
+}
+
+async function cargarDatosFormularios() {
+  try {
+    const respuesta = await fetch('../php/obtener_datos_formularios.php');
+    if (!respuesta.ok) throw new Error('No se pudieron cargar los datos.');
+    const datos = await respuesta.json();
+    categoriasCache = datos.categorias || [];
+    productosCache = datos.productos || [];
+    llenarSelectCategorias();
+    llenarSelectProductos();
+  } catch (err) {
+    mostrarResumen($('resumen-producto'), 'No se pudo conectar con la base de datos.');
+    console.error(err);
+  }
 }
 
 function actualizarCalculo() {
   const caja = $('oferta-calculo');
-  const producto = leer(KEY_PRODUCTOS).find((p) => p.codigo === selProducto.value);
+  const producto = productosCache.find((p) => p.codigo === selProducto.value);
   if (!producto || reglas.descuento(inpDescuento.value.trim()) !== '') {
     caja.hidden = true;
     return;
@@ -314,7 +309,7 @@ function actualizarCalculo() {
 selProducto.addEventListener('change', actualizarCalculo);
 inpDescuento.addEventListener('input', actualizarCalculo);
 
-formOferta.addEventListener('submit', (e) => {
+formOferta.addEventListener('submit', async (e) => {
   e.preventDefault();
   const resumen = $('resumen-oferta');
 
@@ -325,48 +320,41 @@ formOferta.addEventListener('submit', (e) => {
     return;
   }
 
-  const producto = leer(KEY_PRODUCTOS).find((p) => p.codigo === selProducto.value);
-  if (!producto) {
-    mostrarResumen(resumen, 'El producto seleccionado ya no existe. Vuelve a elegirlo.');
-    llenarSelectProductos();
-    return;
+  const boton = formOferta.querySelector('button[type="submit"]');
+  boton.disabled = true;
+
+  try {
+    const respuesta = await fetch('../php/guardar_oferta.php', {
+      method: 'POST',
+      body: new FormData(formOferta),
+    });
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok || !datos.ok) {
+      throw new Error(datos.mensaje || 'Error al guardar la oferta.');
+    }
+
+    const o = datos.oferta;
+    mostrarResultado(
+      $('resultado-oferta'),
+      datos.reemplazada ? 'Oferta actualizada en el catálogo' : 'Oferta enviada al catálogo',
+      o.imagen,
+      o.nombre,
+      [
+        ['Producto', o.nombre],
+        ['Código', o.codigo],
+        ['Precio original', moneda.format(o.precioOriginal)],
+        ['Descuento', `${o.descuento}%`],
+        ['Precio con oferta', moneda.format(o.precioOferta)],
+      ]
+    );
+
+    formOferta.reset();
+  } catch (err) {
+    mostrarResumen(resumen, `No se pudo guardar la oferta. ${err.message}`);
+  } finally {
+    boton.disabled = false;
   }
-
-  const descuento = Number(inpDescuento.value);
-  const oferta = {
-    codigo: producto.codigo,
-    descuento,
-    precioOriginal: producto.precio,
-    precioOferta: calcularPrecioOferta(producto.precio, descuento),
-    fecha: new Date().toISOString(),
-  };
-
-  const ofertas = leer(KEY_OFERTAS);
-  const posicion = ofertas.findIndex((o) => o.codigo === producto.codigo);
-  const reemplazada = posicion >= 0;
-  if (reemplazada) ofertas[posicion] = oferta;
-  else ofertas.push(oferta);
-
-  if (!guardar(KEY_OFERTAS, ofertas)) {
-    mostrarResumen(resumen, 'No se pudo guardar la oferta. No hay espacio de almacenamiento en el navegador.');
-    return;
-  }
-
-  mostrarResultado(
-    $('resultado-oferta'),
-    reemplazada ? 'Oferta actualizada en el catálogo' : 'Oferta enviada al catálogo',
-    producto.imagen,
-    producto.nombre,
-    [
-      ['Producto', producto.nombre],
-      ['Código', producto.codigo],
-      ['Precio original', moneda.format(oferta.precioOriginal)],
-      ['Descuento', `${oferta.descuento}%`],
-      ['Precio con oferta', moneda.format(oferta.precioOferta)],
-    ]
-  );
-
-  formOferta.reset();
 });
 
 formOferta.addEventListener('reset', () => {
@@ -377,4 +365,4 @@ formOferta.addEventListener('reset', () => {
   }, 0);
 });
 
-llenarSelectProductos();
+cargarDatosFormularios();

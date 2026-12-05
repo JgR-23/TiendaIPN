@@ -21,7 +21,7 @@
       <h2 id="titulo-producto">1. Agregar producto</h2>
       <p class="nota">Los campos marcados con * son obligatorios.</p>
 
-      <form id="form-producto" novalidate>
+      <form id="form-producto" enctype="multipart/form-data" novalidate>
         <div id="resumen-producto" class="resumen-errores" role="alert" hidden></div>
 
         <div class="grid">
@@ -36,13 +36,6 @@
             <label for="categoria" class="req">Categoría</label>
             <select id="categoria" name="categoria" aria-describedby="categoria-error">
               <option value="">Selecciona una categoría</option>
-              <option>Ropa y uniformes</option>
-              <option>Papelería</option>
-              <option>Libros y apuntes</option>
-              <option>Tecnología</option>
-              <option>Souvenirs</option>
-              <option>Alimentos y bebidas</option>
-              <option>Otros</option>
             </select>
             <p class="error" id="categoria-error"></p>
           </div>
@@ -66,6 +59,20 @@
             <input type="number" id="existencia" name="existencia" step="1" min="0"
                    placeholder="Piezas disponibles" inputmode="numeric" aria-describedby="existencia-error">
             <p class="error" id="existencia-error"></p>
+          </div>
+
+          <div class="campo">
+            <label for="tallas">Tallas (opcional)</label>
+            <input type="text" id="tallas" name="tallas" maxlength="100"
+                   placeholder="Ej. CH, M, G, EG." autocomplete="off" aria-describedby="tallas-error">
+            <p class="error" id="tallas-error"></p>
+          </div>
+
+          <div class="campo">
+            <label for="colores">Colores (opcional)</label>
+            <input type="text" id="colores" name="colores" maxlength="100"
+                   placeholder="Ej. Guinda, Negro y Blanco." autocomplete="off" aria-describedby="colores-error">
+            <p class="error" id="colores-error"></p>
           </div>
 
           <div class="campo ancho">
