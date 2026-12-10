@@ -54,9 +54,6 @@
                 De ${formatearPrecio(o.precio)} a solo ${formatearPrecio(o.precio_oferta)} MXN</p>
             <a href="catalogo.html?origen=inicio" class="btn btn-sm btn-outline-light">Ver producto</a>
             </div>
-              <h3>${escaparHtml(o.nombre)} (-${o.descuento}%)<br>
-              ${formatearPrecio(o.precio_oferta)}</h3>
-            </div>
           </div>
         `).join('');
 

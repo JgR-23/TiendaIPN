@@ -26,10 +26,20 @@ if (
 mysqli_begin_transaction($conexion);
 
 try {
+    // Trae también el descuento de la oferta activa (0 si no tiene)
     $buscar = mysqli_prepare(
         $conexion,
-        "SELECT id_producto, nombre, precio, existencia
-         FROM productos WHERE nombre = ? AND activo = 1 FOR UPDATE"
+        "SELECT p.id_producto, p.nombre, p.precio, p.existencia,
+                COALESCE((
+                    SELECT o.descuento
+                    FROM ofertas o
+                    WHERE o.id_producto = p.id_producto AND o.activa = 1
+                    ORDER BY o.id_oferta DESC
+                    LIMIT 1
+                ), 0) AS descuento
+         FROM productos p
+         WHERE p.nombre = ? AND p.activo = 1
+         FOR UPDATE"
     );
     $descontar = mysqli_prepare(
         $conexion,
@@ -64,8 +74,12 @@ try {
         mysqli_stmt_bind_param($descontar, "ii", $cantidad, $idProducto);
         mysqli_stmt_execute($descontar);
 
-        $total += (float)$producto["precio"] * $cantidad;
-        $lineas[] = [$producto["nombre"], (float)$producto["precio"], $cantidad];
+        // Precio real del carrito: con el descuento aplicado
+        $descuento = (int)$producto["descuento"];
+        $precioUnitario = round((float)$producto["precio"] * (100 - $descuento) / 100, 2);
+
+        $total += $precioUnitario * $cantidad;
+        $lineas[] = [$producto["nombre"], $precioUnitario, $cantidad];
     }
 
     $insertarPedido = mysqli_prepare(
