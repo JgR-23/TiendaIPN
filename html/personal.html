@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso de personal | Control de Inventario IPN</title>
+    <link rel="icon" type="image/png" href="../img/Equipo3.jpeg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/principal.css">
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-ipn" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="https://www.ipn.mx/" target="_blank">
+      <img src="../img/Logopoli.png" alt="IPN" width="45" height="45" class="d-inline-block">
+      <span class="lh-1 text-start">
+        <small class="d-block text-uppercase" style="font-size: 0.65rem; letter-spacing: 0.12em;">Instituto</small>
+        <strong class="d-block" style="font-size: 0.95rem;">POLITÉCNICO NACIONAL</strong>
+      </span>
+    </a>
+    <a class="d-lg-none ms-auto me-2">
+      <img src="../img/Equipo3.jpeg" alt="Equipo" width="40" height="40" class="rounded-circle">
+    </a>
+
+    <a id="btnCarrito" href="carrito.html" class="d-none align-items-center text-white text-decoration-none me-2 ms-lg-auto" aria-label="Carrito de compras">
+      <span aria-hidden="true">🛒</span>&nbsp;<span class="badge bg-light text-dark" data-cart-count>0</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-lg-grow-0" id="navbarNav">
+      <ul class="navbar-nav ms-auto" id="menuPrincipal">
+        <li class="nav-item"><a class="nav-link" href="Inicio.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+        <li class="nav-item" id="menuSesion" style="visibility:hidden"><a class="nav-link" href="Inicio.html?login=1">Iniciar sesión</a></li>
+        <li class="nav-item d-none d-lg-block"><a class="ms-3"><img src="../img/Equipo3.jpeg" alt="Equipo" width="40" height="40" class="rounded-circle"></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+      <h1 class="titulo-ipn text-center mb-4">Acceso de personal</h1>
+
+      <div class="card p-4">
+        <p class="text-muted">Solo para administrador y trabajadores de la tienda.</p>
+        <div id="loginError" class="alert alert-danger" role="alert" hidden></div>
+
+        <form id="formPersonal" action="../php/verificarAcceso.php" method="POST" class="row g-3" novalidate>
+          <input type="hidden" name="acceso" value="personal">
+
+          <div class="col-12">
+            <label for="usuario" class="form-label">Usuario</label>
+            <input type="text" class="form-control" id="usuario" name="usuario" maxlength="20" autocomplete="username">
+            <div class="invalid-feedback" id="usuario-error"></div>
+          </div>
+
+          <div class="col-12">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="password" name="password" maxlength="20" autocomplete="current-password">
+            <div class="invalid-feedback" id="password-error"></div>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-ipn">Ingresar</button>
+          </div>
+
+          <div class="col-12">
+            <p class="mb-0 small">¿Eres cliente? <a href="Inicio.html?login=1">Inicia sesión aquí</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer-institucional py-4 mt-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-4 text-center text-md-start footer-logo-col">
+          <a href="https://www.escom.ipn.mx/" target="_blank" rel="noopener noreferrer" class="d-inline-block footer-logo-link" title="Sitio oficial de ESCOM" aria-label="Sitio oficial de ESCOM">
+            <img src="../img/logoESCOM.png" alt="Escuela Superior de Cómputo - IPN" class="footer-logo-escom img-fluid">
+          </a>
+        </div>
+
+        <div class="col-12 col-md-8">
+          <div class="row g-4">
+            <div class="col-12 col-lg-6">
+              <h2 class="h6 fw-bold mb-2">Instituto Politécnico Nacional</h2>
+              <p class="small mb-2">
+                <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                Av. Luis Enrique Erro S/N, Unidad Profesional Adolfo López Mateos, Zacatenco, Alcaldía Gustavo A. Madero, C.P. 07738, Ciudad de México.
+              </p>
+              <p class="small mb-2">
+                <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i>
+                <a href="tel:5557296000" class="footer-link">55 5729 6000</a> /
+                <a href="tel:5557296300" class="footer-link">55 5729 6300</a>
+              </p>
+              <div class="d-flex flex-wrap align-items-center gap-3 footer-iconos">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=admision@ipn.mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Enviar correo al IPN (admision@ipn.mx)" aria-label="Enviar correo al IPN">
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.facebook.com/ipn.mx/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Facebook IPN" aria-label="Facebook IPN">
+                  <i class="bi bi-facebook" aria-hidden="true"></i>
+                </a>
+                <a href="https://x.com/IPN_MX" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="X IPN" aria-label="X IPN">
+                  <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.instagram.com/ipn_oficial/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Instagram IPN" aria-label="Instagram IPN">
+                  <i class="bi bi-instagram" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.youtube.com/@IPNoficial" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="YouTube IPN" aria-label="YouTube IPN">
+                  <i class="bi bi-youtube" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <h2 class="h6 fw-bold mb-2">Escuela Superior de Cómputo</h2>
+              <p class="small mb-2">
+                <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                Av. Juan de Dios Bátiz s/n esq. Av. Miguel Othón de Mendizabal, Colonia Lindavista, Alcaldía Gustavo A. Madero, C.P. 07738, Ciudad de México.
+              </p>
+              <p class="small mb-2">
+                <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i>
+                <a href="tel:5557296000" class="footer-link">55 5729 6000</a> (Ext. 46188)
+              </p>
+              <div class="d-flex flex-wrap align-items-center gap-3 footer-iconos">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=direccion_escom@ipn.mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Enviar correo a ESCOM (direccion_escom@ipn.mx)" aria-label="Enviar correo a ESCOM">
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.facebook.com/escomipnmx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Facebook ESCOM" aria-label="Facebook ESCOM">
+                  <i class="bi bi-facebook" aria-hidden="true"></i>
+                </a>
+                <a href="https://x.com/escomunidad" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="X ESCOM" aria-label="X ESCOM">
+                  <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.instagram.com/escom_ipn_mx/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Instagram ESCOM" aria-label="Instagram ESCOM">
+                  <i class="bi bi-instagram" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.youtube.com/@escom_ipn_mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="YouTube ESCOM" aria-label="YouTube ESCOM">
+                  <i class="bi bi-youtube" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-light border-opacity-25 my-3">
+      <div class="text-center small">
+        <p class="mb-0">Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../JS/personal.js"></script>
+<script src="../JS/carrito.js"></script>
+</body>
+</html>

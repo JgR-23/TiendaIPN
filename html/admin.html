@@ -1,0 +1,1273 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador | Control de Inventario</title>
+    <link rel="icon" type="image/png" href="../img/Equipo3.jpeg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/principal.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-ipn" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="https://www.ipn.mx/" target="_blank">
+      <img src="../img/Logopoli.png" alt="IPN" width="45" height="45" class="d-inline-block">
+      <span class="lh-1 text-start">
+        <small class="d-block text-uppercase" style="font-size: 0.65rem; letter-spacing: 0.12em;">Instituto</small>
+        <strong class="d-block" style="font-size: 0.95rem;">POLITÉCNICO NACIONAL</strong>
+      </span>
+    </a>
+    <a class="d-lg-none ms-auto me-2">
+      <img src="../img/Equipo3.jpeg" alt="Equipo" width="40" height="40" class="rounded-circle">
+    </a>
+
+    <a id="btnCarrito" href="carrito.html" class="d-none align-items-center text-white text-decoration-none me-2 ms-lg-auto" aria-label="Carrito de compras">
+      <span aria-hidden="true">🛒</span>&nbsp;<span class="badge bg-light text-dark" data-cart-count>0</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-lg-grow-0" id="navbarNav">
+      <ul class="navbar-nav ms-auto" id="menuPrincipal">
+        <li class="nav-item"><a class="nav-link" href="Inicio.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+        <li class="nav-item" id="menuSesion" style="visibility:hidden"><a class="nav-link" href="Inicio.html?login=1">Iniciar sesión</a></li>
+        <li class="nav-item d-none d-lg-block"><a class="ms-3"><img src="../img/Equipo3.jpeg" alt="Equipo" width="40" height="40" class="rounded-circle"></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container-fluid py-4 px-3 px-md-4">
+
+    <section class="mb-4">
+        <h2>Panel de administración</h2>
+        <p class="text-muted mb-1">
+            Bienvenido/a, <strong id="nombreAdministrador">Administrador</strong>.
+        </p>
+        <p class="text-muted">
+            Desde aquí puedes administrar los productos y usuarios del sistema.
+        </p>
+    </section>
+
+    <section class="row g-3 mb-4">
+
+        <div class="col-12 col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Total de productos</h6>
+                    <h3 id="totalProductos">0</h3>
+                    <small class="text-muted">Productos registrados</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Productos con existencias bajas</h6>
+                    <h3 id="totalBajas">0</h3>
+                    <small class="text-muted">Productos con 5 unidades o menos</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Monto invertido</h6>
+                    <h3 id="montoInvertido">$0.00</h3>
+                    <small class="text-muted">Precio por existencia total</small>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="card shadow-sm mb-4">
+        <div class="card-header text-white" style="background-color:#6d0c2e;">
+            <h5 class="mb-0">Alertas de inventario</h5>
+        </div>
+
+        <div class="card-body">
+            <div id="listaAlertas">
+                <p class="text-muted mb-0">Cargando alertas...</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card shadow-sm mb-4">
+
+        <div class="card-header text-white d-flex flex-wrap justify-content-between align-items-center gap-2"
+             style="background-color:#6d0c2e;">
+
+            <h5 class="mb-0">Administración de inventario</h5>
+
+            <button class="btn btn-light btn-sm" data-bs-toggle="modal"
+                    data-bs-target="#modalProducto">
+                + Registrar producto
+            </button>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Existencias</th>
+                            <th>Descripción</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaProductos">
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                Cargando productos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="card shadow-sm mb-4">
+
+        <div class="card-header text-white d-flex flex-wrap justify-content-between align-items-center gap-2"
+             style="background-color:#6d0c2e;">
+
+            <h5 class="mb-0">Administración de usuarios</h5>
+
+            <button class="btn btn-light btn-sm" data-bs-toggle="modal"
+                    data-bs-target="#modalUsuario">
+                + Registrar usuario
+            </button>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Correo electrónico</th>
+                            <th>Tipo de usuario</th>
+                            <th>Fecha de registro</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaUsuarios">
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                Cargando usuarios...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer-institucional py-4 mt-5">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-12 col-md-4 text-center text-md-start footer-logo-col">
+        <a href="https://www.escom.ipn.mx/" target="_blank" rel="noopener noreferrer" class="d-inline-block footer-logo-link" title="Sitio oficial de ESCOM" aria-label="Sitio oficial de ESCOM">
+          <img src="../img/logoESCOM.png" alt="Escuela Superior de Cómputo - IPN" class="footer-logo-escom img-fluid">
+        </a>
+      </div>
+
+      <div class="col-12 col-md-8">
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <h2 class="h6 fw-bold mb-2">Instituto Politécnico Nacional</h2>
+            <p class="small mb-2">
+              <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+              Av. Luis Enrique Erro S/N, Unidad Profesional Adolfo López Mateos, Zacatenco, Alcaldía Gustavo A. Madero, C.P. 07738, Ciudad de México.
+            </p>
+            <p class="small mb-2">
+              <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i>
+              <a href="tel:5557296000" class="footer-link">55 5729 6000</a> /
+              <a href="tel:5557296300" class="footer-link">55 5729 6300</a>
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-3 footer-iconos">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=admision@ipn.mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Enviar correo al IPN (admision@ipn.mx)" aria-label="Enviar correo al IPN">
+                <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.facebook.com/ipn.mx/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Facebook IPN" aria-label="Facebook IPN">
+                <i class="bi bi-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="https://x.com/IPN_MX" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="X IPN" aria-label="X IPN">
+                <i class="bi bi-twitter-x" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.instagram.com/ipn_oficial/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Instagram IPN" aria-label="Instagram IPN">
+                <i class="bi bi-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.youtube.com/@IPNoficial" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="YouTube IPN" aria-label="YouTube IPN">
+                <i class="bi bi-youtube" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <h2 class="h6 fw-bold mb-2">Escuela Superior de Cómputo</h2>
+            <p class="small mb-2">
+              <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+              Av. Juan de Dios Bátiz s/n esq. Av. Miguel Othón de Mendizabal, Colonia Lindavista, Alcaldía Gustavo A. Madero, C.P. 07738, Ciudad de México.
+            </p>
+            <p class="small mb-2">
+              <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i>
+              <a href="tel:5557296000" class="footer-link">55 5729 6000</a> (Ext. 46188)
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-3 footer-iconos">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=direccion_escom@ipn.mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Enviar correo a ESCOM (direccion_escom@ipn.mx)" aria-label="Enviar correo a ESCOM">
+                <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.facebook.com/escomipnmx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Facebook ESCOM" aria-label="Facebook ESCOM">
+                <i class="bi bi-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="https://x.com/escomunidad" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="X ESCOM" aria-label="X ESCOM">
+                <i class="bi bi-twitter-x" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.instagram.com/escom_ipn_mx/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Instagram ESCOM" aria-label="Instagram ESCOM">
+                <i class="bi bi-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.youtube.com/@escom_ipn_mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="YouTube ESCOM" aria-label="YouTube ESCOM">
+                <i class="bi bi-youtube" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="border-light border-opacity-25 my-3">
+    <div class="text-center small">
+      <p class="mb-0">Todos los derechos reservados</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal fade" id="modalProducto" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header text-white" style="background-color:#6d0c2e;">
+                <h5 class="modal-title">Registrar producto</h5>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="formProducto" enctype="multipart/form-data">
+
+                <div class="modal-body">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Código</label>
+                            <input type="text" class="form-control" name="codigo"
+                                   id="codigo" required maxlength="30">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" name="nombre"
+                                   id="nombre" required maxlength="100">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Categoría</label>
+                            <select class="form-select" name="id_categoria"
+                                    id="id_categoria" required>
+                                <option value="">Selecciona una categoría</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Precio</label>
+                            <input type="number" class="form-control" name="precio"
+                                   id="precio" min="0.01" step="0.01" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Existencias</label>
+                            <input type="number" class="form-control" name="existencia"
+                                   id="existencia" min="0" step="1" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Tallas</label>
+                            <input type="text" class="form-control" name="tallas"
+                                   id="tallas" placeholder="Ej. CH, M, G">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Colores</label>
+                            <input type="text" class="form-control" name="colores"
+                                   id="colores" placeholder="Ej. Negro, blanco">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Imagen del producto</label>
+                            <input type="file" class="form-control" name="imagen"
+                                   id="imagen" accept=".jpg,.jpeg,.png,.webp" required>
+                            <small class="text-muted">
+                                Formatos permitidos: JPG, PNG y WEBP. Máximo 5 MB.
+                            </small>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" name="descripcion"
+                                      id="descripcion" rows="3" required
+                                      maxlength="500"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            id="limpiarProducto">Limpiar</button>
+
+                    <button type="button" class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">Cancelar</button>
+
+                    <button type="submit" class="btn btn-danger"
+                            style="background-color:#6d0c2e;">
+                        Revisar producto
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalConfirmar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header text-white" style="background-color:#6d0c2e;">
+                <h5 class="modal-title">Confirmar registro</h5>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p>Verifica que los datos del producto sean correctos:</p>
+
+                <div id="datosConfirmarProducto" class="small"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary"
+                        id="modificarProducto">Modificar</button>
+
+                <button type="button" class="btn btn-danger"
+                        id="aceptarProducto" style="background-color:#6d0c2e;">
+                    Aceptar y guardar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalEditar" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header text-white" style="background-color:#6d0c2e;">
+                <h5 class="modal-title">Editar producto</h5>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="formEditar">
+                <div class="modal-body">
+                    <input type="hidden" id="editarId" name="id_producto">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Código</label>
+                            <input type="text" class="form-control" id="editarCodigo"
+                                   required maxlength="30">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="editarNombre"
+                                   required maxlength="100">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Categoría</label>
+                            <select class="form-select" id="editarCategoria" required>
+                                <option value="">Selecciona una categoría</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Precio</label>
+                            <input type="number" class="form-control" id="editarPrecio"
+                                   min="0.01" step="0.01" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Existencias</label>
+                            <input type="number" class="form-control" id="editarExistencia"
+                                   min="0" step="1" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Tallas</label>
+                            <input type="text" class="form-control" id="editarTallas">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Colores</label>
+                            <input type="text" class="form-control" id="editarColores">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" id="editarDescripcion"
+                                      rows="3" required maxlength="500"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <small class="text-muted">
+                                La imagen actual se conservará al editar los demás datos.
+                            </small>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">Cancelar</button>
+
+                    <button type="submit" class="btn btn-danger"
+                            style="background-color:#6d0c2e;">
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalUsuario" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header text-white" style="background-color:#6d0c2e;">
+                <h5 class="modal-title">Registrar usuario</h5>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="formUsuario">
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre de usuario</label>
+                        <input type="text" class="form-control" id="usuario"
+                               name="usuario" required minlength="4" maxlength="50"
+                               pattern="[A-Za-z0-9_.-]+">
+                        <small class="text-muted">
+                            Usa al menos 4 caracteres. Se permiten letras, números,
+                            punto, guion y guion bajo.
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" id="correo"
+                               name="correo" required maxlength="120">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="contrasena"
+                               name="contrasena" required minlength="8">
+                        <small class="text-muted">
+                            La contraseña debe tener al menos 8 caracteres.
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tipo de usuario</label>
+                        <select class="form-select" id="rol" name="rol" required>
+                            <option value="">Selecciona un rol</option>
+                            <option value="cliente">Cliente</option>
+                            <option value="empleado">Encargado de almacén</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            id="limpiarUsuario">Limpiar</button>
+
+                    <button type="button" class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">Cancelar</button>
+
+                    <button type="submit" class="btn btn-danger"
+                            style="background-color:#6d0c2e;">
+                        Revisar usuario
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalConfirmarUsuario" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header text-white" style="background-color:#6d0c2e;">
+                <h5 class="modal-title">Confirmar usuario</h5>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p>Verifica los datos antes de registrar:</p>
+                <div id="datosConfirmarUsuario" class="small"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary"
+                        id="modificarUsuario">Modificar</button>
+
+                <button type="button" class="btn btn-danger"
+                        id="aceptarUsuario" style="background-color:#6d0c2e;">
+                    Aceptar y registrar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../JS/guardia.js" data-roles="admin,administrador"></script>
+<script src="../JS/carrito.js"></script>
+
+<script>
+"use strict";
+
+const API = "../php/";
+
+let productoPendiente = null;
+let usuarioPendiente = null;
+let productosActuales = [];
+let usuariosActuales = [];
+let categoriasActuales = [];
+
+const modalProducto = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("modalProducto")
+);
+
+const modalConfirmar = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("modalConfirmar")
+);
+
+const modalUsuario = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("modalUsuario")
+);
+
+const modalConfirmarUsuario = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("modalConfirmarUsuario")
+);
+
+const modalEditar = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("modalEditar")
+);
+
+async function consultarPHP(archivo, opciones = {}) {
+    const respuesta = await fetch(API + archivo, opciones);
+
+    let datos;
+
+    try {
+        datos = await respuesta.json();
+    } catch {
+        throw new Error("El servidor no devolvió una respuesta JSON válida.");
+    }
+
+    if (!respuesta.ok || datos.error) {
+        throw new Error(datos.mensaje || "Ocurrió un error en el servidor.");
+    }
+
+    return datos;
+}
+
+function escaparHTML(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[caracter]);
+}
+
+function formatoMoneda(valor) {
+    return Number(valor || 0).toLocaleString("es-MX", {
+        style: "currency",
+        currency: "MXN"
+    });
+}
+
+function mostrarError(mensaje) {
+    alert(mensaje);
+}
+
+function rutaImagen(nombre) {
+    if (!nombre) return "";
+
+    const valor = String(nombre);
+
+    if (/^https?:\/\//i.test(valor)) {
+        return valor;
+    }
+
+    if (valor.startsWith("../") || valor.startsWith("/")) {
+        return valor;
+    }
+
+    return "../img/productos/" + encodeURIComponent(valor);
+}
+
+async function cargarAdministrador() {
+    try {
+        const datos = await consultarPHP("sesion.php");
+
+        document.getElementById("nombreAdministrador").textContent =
+            datos.usuario || "Administrador";
+
+    } catch (error) {
+        document.getElementById("nombreAdministrador").textContent =
+            "Administrador";
+
+        console.error("Error de sesión:", error.message);
+    }
+}
+
+async function cargarProductos() {
+    try {
+        const datos = await consultarPHP("productos.php");
+
+        productosActuales = datos.productos || [];
+
+        const tabla = document.getElementById("tablaProductos");
+
+        if (productosActuales.length === 0) {
+            tabla.innerHTML = `
+                <tr>
+                    <td colspan="8" class="text-center">
+                        No hay productos registrados.
+                    </td>
+                </tr>
+            `;
+        } else {
+            tabla.innerHTML = productosActuales.map(producto => {
+                const imagen = rutaImagen(producto.imagen);
+
+                return `
+                    <tr>
+                        <td>
+                            ${
+                                imagen
+                                ? `<img src="${escaparHTML(imagen)}"
+                                     alt="Producto"
+                                     style="width:65px;height:65px;object-fit:cover;"
+                                     class="rounded"
+                                     onerror="this.style.display='none'">`
+                                : `<span class="text-muted">Sin imagen</span>`
+                            }
+                        </td>
+
+                        <td>${escaparHTML(producto.codigo)}</td>
+                        <td>${escaparHTML(producto.nombre)}</td>
+                        <td>${escaparHTML(producto.categoria || "Sin categoría")}</td>
+                        <td>${formatoMoneda(producto.precio)}</td>
+                        <td>
+                            <span class="badge ${
+                                Number(producto.existencia) <= 5
+                                ? "bg-danger"
+                                : "bg-success"
+                            }">
+                                ${escaparHTML(producto.existencia)}
+                            </span>
+                        </td>
+                        <td>${escaparHTML(producto.descripcion)}</td>
+
+                        <td>
+                            <div class="d-flex flex-wrap gap-1">
+                                <button class="btn btn-sm btn-warning"
+                                    onclick="editarProducto(${Number(producto.id_producto)})">
+                                    Editar
+                                </button>
+
+                                <button class="btn btn-sm btn-danger"
+                                    onclick="eliminarProducto(${Number(producto.id_producto)})">
+                                    Eliminar
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        actualizarIndicadores();
+
+    } catch (error) {
+        document.getElementById("tablaProductos").innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center text-danger">
+                    ${escaparHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function actualizarIndicadores() {
+    const total = productosActuales.length;
+
+    const bajas = productosActuales.filter(producto =>
+        Number(producto.existencia) <= 5
+    ).length;
+
+    const inversion = productosActuales.reduce((suma, producto) => {
+        return suma +
+            (Number(producto.precio) * Number(producto.existencia));
+    }, 0);
+
+    document.getElementById("totalProductos").textContent = total;
+    document.getElementById("totalBajas").textContent = bajas;
+    document.getElementById("montoInvertido").textContent =
+        formatoMoneda(inversion);
+}
+
+async function cargarAlertas() {
+    const contenedor = document.getElementById("listaAlertas");
+
+    try {
+        const datos = await consultarPHP("alertas.php");
+
+        const productosBajos = datos.productos_bajos || [];
+
+        if (productosBajos.length === 0) {
+            contenedor.innerHTML = `
+                <div class="alert alert-success mb-0">
+                    No hay productos con existencias bajas.
+                </div>
+            `;
+            return;
+        }
+
+        contenedor.innerHTML = `
+            <div class="alert alert-warning">
+                Se encontraron ${productosBajos.length}
+                productos con existencias bajas.
+            </div>
+
+            <ul class="mb-0">
+                ${productosBajos.map(producto => `
+                    <li>
+                        <strong>${escaparHTML(producto.nombre)}</strong>
+                        — Código: ${escaparHTML(producto.codigo)}
+                        — Existencias: ${escaparHTML(producto.existencia)}
+                    </li>
+                `).join("")}
+            </ul>
+        `;
+
+    } catch (error) {
+        contenedor.innerHTML = `
+            <p class="text-danger mb-0">
+                ${escaparHTML(error.message)}
+            </p>
+        `;
+    }
+}
+
+async function cargarCategorias() {
+    try {
+        const datos = await consultarPHP("categorias.php");
+
+        categoriasActuales = datos.categorias || [];
+
+        const selectRegistro = document.getElementById("id_categoria");
+        const selectEditar = document.getElementById("editarCategoria");
+
+        const opciones = categoriasActuales.map(categoria => `
+            <option value="${Number(categoria.id_categoria)}">
+                ${escaparHTML(categoria.nombre)}
+            </option>
+        `).join("");
+
+        selectRegistro.innerHTML =
+            '<option value="">Selecciona una categoría</option>' + opciones;
+
+        selectEditar.innerHTML =
+            '<option value="">Selecciona una categoría</option>' + opciones;
+
+    } catch (error) {
+        mostrarError("No se pudieron cargar las categorías: " + error.message);
+    }
+}
+
+function validarProducto() {
+    const formulario = document.getElementById("formProducto");
+
+    if (!formulario.checkValidity()) {
+        formulario.reportValidity();
+        return false;
+    }
+
+    const precio = Number(document.getElementById("precio").value);
+    const existencia = Number(document.getElementById("existencia").value);
+    const imagen = document.getElementById("imagen").files[0];
+
+    if (precio <= 0 || !Number.isFinite(precio)) {
+        mostrarError("El precio debe ser mayor que cero.");
+        return false;
+    }
+
+    if (!Number.isInteger(existencia) || existencia < 0) {
+        mostrarError("Las existencias deben ser un número entero igual o mayor que cero.");
+        return false;
+    }
+
+    if (!imagen) {
+        mostrarError("Debes seleccionar una imagen.");
+        return false;
+    }
+
+    const tiposPermitidos = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!tiposPermitidos.includes(imagen.type)) {
+        mostrarError("La imagen debe ser JPG, PNG o WEBP.");
+        return false;
+    }
+
+    if (imagen.size > 5 * 1024 * 1024) {
+        mostrarError("La imagen no debe superar los 5 MB.");
+        return false;
+    }
+
+    return true;
+}
+
+document.getElementById("formProducto").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!validarProducto()) return;
+
+    productoPendiente = new FormData(this);
+
+    const datos = Object.fromEntries(productoPendiente.entries());
+
+    document.getElementById("datosConfirmarProducto").innerHTML = `
+        <p><strong>Código:</strong> ${escaparHTML(datos.codigo)}</p>
+        <p><strong>Nombre:</strong> ${escaparHTML(datos.nombre)}</p>
+        <p><strong>Categoría:</strong> ${
+            escaparHTML(
+                categoriasActuales.find(c =>
+                    String(c.id_categoria) === String(datos.id_categoria)
+                )?.nombre || ""
+            )
+        }</p>
+        <p><strong>Precio:</strong> ${formatoMoneda(datos.precio)}</p>
+        <p><strong>Existencias:</strong> ${escaparHTML(datos.existencia)}</p>
+        <p><strong>Tallas:</strong> ${escaparHTML(datos.tallas)}</p>
+        <p><strong>Colores:</strong> ${escaparHTML(datos.colores)}</p>
+        <p><strong>Descripción:</strong> ${escaparHTML(datos.descripcion)}</p>
+        <p><strong>Imagen:</strong> ${
+            escaparHTML(productoPendiente.get("imagen").name)
+        }</p>
+    `;
+
+    modalProducto.hide();
+
+    setTimeout(() => modalConfirmar.show(), 300);
+});
+
+document.getElementById("modificarProducto").addEventListener("click", function() {
+    modalConfirmar.hide();
+
+    setTimeout(() => modalProducto.show(), 300);
+});
+
+document.getElementById("aceptarProducto").addEventListener("click", async function() {
+    if (!productoPendiente) return;
+
+    this.disabled = true;
+    this.textContent = "Guardando...";
+
+    try {
+        await consultarPHP("productos.php", {
+            method: "POST",
+            body: productoPendiente
+        });
+
+        productoPendiente = null;
+
+        modalConfirmar.hide();
+
+        document.getElementById("formProducto").reset();
+
+        await Promise.all([
+            cargarProductos(),
+            cargarAlertas()
+        ]);
+
+        alert("Producto registrado correctamente.");
+
+    } catch (error) {
+        mostrarError(error.message);
+
+    } finally {
+        this.disabled = false;
+        this.textContent = "Aceptar y guardar";
+    }
+});
+
+document.getElementById("limpiarProducto").addEventListener("click", function() {
+    document.getElementById("formProducto").reset();
+    productoPendiente = null;
+});
+
+function editarProducto(id) {
+    const producto = productosActuales.find(p =>
+        Number(p.id_producto) === Number(id)
+    );
+
+    if (!producto) {
+        mostrarError("No se encontró el producto seleccionado.");
+        return;
+    }
+
+    document.getElementById("editarId").value = producto.id_producto;
+    document.getElementById("editarCodigo").value = producto.codigo;
+    document.getElementById("editarNombre").value = producto.nombre;
+    document.getElementById("editarCategoria").value = producto.id_categoria;
+    document.getElementById("editarPrecio").value = producto.precio;
+    document.getElementById("editarExistencia").value = producto.existencia;
+    document.getElementById("editarTallas").value = producto.tallas || "";
+    document.getElementById("editarColores").value = producto.colores || "";
+    document.getElementById("editarDescripcion").value = producto.descripcion || "";
+
+    modalEditar.show();
+}
+
+document.getElementById("formEditar").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
+
+    const datos = {
+        id_producto: document.getElementById("editarId").value,
+        codigo: document.getElementById("editarCodigo").value.trim(),
+        nombre: document.getElementById("editarNombre").value.trim(),
+        id_categoria: document.getElementById("editarCategoria").value,
+        precio: document.getElementById("editarPrecio").value,
+        existencia: document.getElementById("editarExistencia").value,
+        tallas: document.getElementById("editarTallas").value.trim(),
+        colores: document.getElementById("editarColores").value.trim(),
+        descripcion: document.getElementById("editarDescripcion").value.trim()
+    };
+
+    try {
+        await consultarPHP("actualizarProducto.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(datos)
+        });
+
+        modalEditar.hide();
+
+        await Promise.all([
+            cargarProductos(),
+            cargarAlertas()
+        ]);
+
+        alert("Producto actualizado correctamente.");
+
+    } catch (error) {
+        mostrarError(error.message);
+    }
+});
+
+async function eliminarProducto(id) {
+    const confirmar = confirm(
+        "¿Estás seguro de que deseas eliminar este producto?"
+    );
+
+    if (!confirmar) return;
+
+    try {
+        await consultarPHP("eliminarProducto.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                id_producto: id
+            })
+        });
+
+        await Promise.all([
+            cargarProductos(),
+            cargarAlertas()
+        ]);
+
+        alert("Producto eliminado correctamente.");
+
+    } catch (error) {
+        mostrarError(error.message);
+    }
+}
+
+function nombreRol(rol) {
+    const roles = {
+        admin: "Administrador",
+        administrador: "Administrador",
+        empleado: "Encargado de almacén",
+        cliente: "Cliente"
+    };
+
+    return roles[String(rol || "").toLowerCase()] || "Sin rol";
+}
+
+async function cargarUsuarios() {
+    try {
+        const datos = await consultarPHP("usuarios.php");
+
+        usuariosActuales = datos.usuarios || [];
+
+        const tabla = document.getElementById("tablaUsuarios");
+
+        if (usuariosActuales.length === 0) {
+            tabla.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No hay usuarios registrados.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tabla.innerHTML = usuariosActuales.map(usuario => `
+            <tr>
+                <td>${escaparHTML(usuario.usuario)}</td>
+                <td>${escaparHTML(usuario.correo || "No registrado")}</td>
+                <td>${escaparHTML(nombreRol(usuario.rol))}</td>
+                <td>${escaparHTML(usuario.creado_en || "")}</td>
+                <td>
+                    <button class="btn btn-sm btn-danger"
+                        onclick="eliminarUsuario(${Number(usuario.id_usuario)})">
+                        Dar de baja
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+        document.getElementById("tablaUsuarios").innerHTML = `
+            <tr>
+                <td colspan="5" class="text-center text-danger">
+                    ${escaparHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+document.getElementById("formUsuario").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
+
+    const usuario = document.getElementById("usuario").value.trim();
+    const correo = document.getElementById("correo").value.trim();
+    const contrasena = document.getElementById("contrasena").value;
+    const rol = document.getElementById("rol").value;
+
+    if (usuario.length < 4) {
+        mostrarError("El nombre de usuario debe tener al menos 4 caracteres.");
+        return;
+    }
+
+    if (contrasena.length < 8) {
+        mostrarError("La contraseña debe tener al menos 8 caracteres.");
+        return;
+    }
+
+    if (!["cliente", "empleado"].includes(rol)) {
+        mostrarError("Selecciona un tipo de usuario válido.");
+        return;
+    }
+
+    usuarioPendiente = {
+        usuario,
+        correo,
+        contrasena,
+        rol
+    };
+
+    document.getElementById("datosConfirmarUsuario").innerHTML = `
+        <p><strong>Usuario:</strong> ${escaparHTML(usuario)}</p>
+        <p><strong>Correo:</strong> ${escaparHTML(correo)}</p>
+        <p><strong>Tipo de usuario:</strong> ${escaparHTML(nombreRol(rol))}</p>
+        <p><strong>Contraseña:</strong> ••••••••</p>
+    `;
+
+    modalUsuario.hide();
+
+    setTimeout(() => modalConfirmarUsuario.show(), 300);
+});
+
+document.getElementById("modificarUsuario").addEventListener("click", function() {
+    modalConfirmarUsuario.hide();
+
+    setTimeout(() => modalUsuario.show(), 300);
+});
+
+document.getElementById("aceptarUsuario").addEventListener("click", async function() {
+    if (!usuarioPendiente) return;
+
+    this.disabled = true;
+    this.textContent = "Registrando...";
+
+    try {
+        await consultarPHP("registrarUsuario.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(usuarioPendiente)
+        });
+
+        usuarioPendiente = null;
+
+        modalConfirmarUsuario.hide();
+
+        document.getElementById("formUsuario").reset();
+
+        await cargarUsuarios();
+
+        alert("Usuario registrado correctamente.");
+
+    } catch (error) {
+        mostrarError(error.message);
+
+    } finally {
+        this.disabled = false;
+        this.textContent = "Aceptar y registrar";
+    }
+});
+
+document.getElementById("limpiarUsuario").addEventListener("click", function() {
+    document.getElementById("formUsuario").reset();
+    usuarioPendiente = null;
+});
+
+async function eliminarUsuario(id) {
+    const usuario = usuariosActuales.find(u =>
+        Number(u.id_usuario) === Number(id)
+    );
+
+    if (!usuario) {
+        mostrarError("No se encontró el usuario seleccionado.");
+        return;
+    }
+
+    const confirmar = confirm(
+        `¿Deseas dar de baja al usuario "${usuario.usuario}"?`
+    );
+
+    if (!confirmar) return;
+
+    try {
+        await consultarPHP("eliminarUsuario.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                id_usuario: id
+            })
+        });
+
+        await cargarUsuarios();
+
+        alert("Usuario dado de baja correctamente.");
+
+    } catch (error) {
+        mostrarError(error.message);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", async function() {
+    await cargarAdministrador();
+
+    await cargarCategorias();
+
+    await Promise.all([
+        cargarProductos(),
+        cargarAlertas(),
+        cargarUsuarios()
+    ]);
+});
+</script>
+
+</body>
+</html>

@@ -9,8 +9,7 @@ body {
 
 .card-img-top {
   height: 350px;
-  object-fit: cover; /* Mantiene la proporción correcta de las imágenes del catálogo */
-}
+  object-fit: cover;}
 
 .btn-boton {
   background-color: #6d0c2e;
@@ -76,4 +75,8 @@ section h1 {
 #boton .btn:focus-visible {
   outline: 3px solid rgba(109, 12, 46, .25);
   outline-offset: 2px;
+}
+
+.footer-ipn {
+  color: #fff;
 }

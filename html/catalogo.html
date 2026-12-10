@@ -1,36 +1,361 @@
 <!doctype html>
 <html lang="es">
-    <head>
+<head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Catálogo</title>
         <link rel="icon" type="image/png" href="../img/Equipo3.jpeg">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="../css/principal.css">
         <link rel="stylesheet" href="../css/catalogo.css">
     </head>
 
     <body>
-        <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-ipn" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="https://www.ipn.mx/" target="_blank">
+      <img src="../img/Logopoli.png" alt="IPN" width="45" height="45" class="d-inline-block">
+      <span class="lh-1 text-start">
+        <small class="d-block text-uppercase" style="font-size: 0.65rem; letter-spacing: 0.12em;">Instituto</small>
+        <strong class="d-block" style="font-size: 0.95rem;">POLITÉCNICO NACIONAL</strong>
+      </span>
+    </a>
+    <a class="d-lg-none ms-auto me-2">
+      <img src="../img/Equipo3.jpeg" alt="Equipo" width="40" height="40" class="rounded-circle">
+    </a>
+
+    <a id="btnCarrito" href="carrito.html" class="d-none align-items-center text-white text-decoration-none me-2 ms-lg-auto" aria-label="Carrito de compras">
+      <span aria-hidden="true">🛒</span>&nbsp;<span class="badge bg-light text-dark" data-cart-count>0</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-lg-grow-0" id="navbarNav">
+      <ul class="navbar-nav ms-auto" id="menuPrincipal">
+        <li class="nav-item"><a class="nav-link" href="Inicio.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+        <li class="nav-item" id="menuSesion" style="visibility:hidden"><a class="nav-link" href="Inicio.html?login=1">Iniciar sesión</a></li>
+        <li class="nav-item d-none d-lg-block"><a class="ms-3"><img src="../img/Equipo3.jpeg" alt="Equipo" width="40" height="40" class="rounded-circle"></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+        <main class="container my-5">
             <h1 class="my-4">Mi Catálogo</h1>
 
-            <!-- Aquí se cargan automáticamente las categorías y productos -->
-            <div id="contenedor-catalogo"></div>
+            <section id="ropa">
+                <h2>Ropa</h2>
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/bata.jfif" class="card-img-top" alt="Bata">
+                            <div class="card-body">
+                                <h5 class="card-title">Bata de laboratorio</h5>
+                                <p class="card-text">$500.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal1">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
 
-            <div id="boton" class="d-flex justify-content-end gap-2 mb-4">
-                <a href="Inicio.html" class="btn btn-primary btn-lg">Regresar</a>
-                <a href="administrador.html" class="btn btn-secondary btn-lg">Administrador</a>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/gorra.jfif" class="card-img-top" alt="Gorra">
+                            <div class="card-body">
+                                <h5 class="card-title">Gorra</h5>
+                                <p class="card-text">$160.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal2">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/chamarra.jfif" class="card-img-top" alt="Chamarra">
+                            <div class="card-body">
+                                <h5 class="card-title">Chamarra</h5>
+                                <p class="card-text">$1,400.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal3">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/sudadera.jfif" class="card-img-top" alt="Sudadera">
+                            <div class="card-body">
+                                <h5 class="card-title">Sudadera</h5>
+                                <p class="card-text">$550.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal4">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/playera.jfif" class="card-img-top" alt="Playera">
+                            <div class="card-body">
+                                <h5 class="card-title">Playera</h5>
+                                <p class="card-text">$270.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal5">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>  
+                    
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/chaleco.jfif" class="card-img-top" alt="Chaleco">
+                            <div class="card-body">
+                                <h5 class="card-title">Chaleco</h5>
+                                <p class="card-text">$1,100.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal6">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>  
+                </div> 
+            </section> <br>           
+
+            <section id="papeleria">
+                <h2>Papelería</h2>
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/libreta.jfif" class="card-img-top" alt="Libreta">
+                            <div class="card-body">
+                                <h5 class="card-title">Libreta</h5>
+                                <p class="card-text">$200.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal7">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/carpeta.jpg" class="card-img-top" alt="Carpeta">
+                            <div class="card-body">
+                                <h5 class="card-title">Carpeta</h5>
+                                <p class="card-text">$250.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal8">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/mochila.jpg" class="card-img-top" alt="Mochila">
+                            <div class="card-body">
+                                <h5 class="card-title">Mochila</h5>
+                                <p class="card-text">$900.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal9">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/pos-it.jfif" class="card-img-top" alt="Pos-it">
+                            <div class="card-body">
+                                <h5 class="card-title">Pos-it</h5>
+                                <p class="card-text">$70.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal10">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>                    
+                </div>   
+            </section> <br>             
+        
+            <section id="accesorios">
+                <h2>Accesorios</h2>
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/cartera.jfif" class="card-img-top" alt="Cartera">
+                            <div class="card-body">
+                                <h5 class="card-title">Cartera</h5>
+                                <p class="card-text">$250.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal11">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/pin.jfif" class="card-img-top" alt="Pin">
+                            <div class="card-body">
+                                <h5 class="card-title">Pin</h5>
+                                <p class="card-text">$35.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal12">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/termo.jfif" class="card-img-top" alt="Termo">
+                            <div class="card-body">
+                                <h5 class="card-title">Termo</h5>
+                                <p class="card-text">$500.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal13">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/taza.jfif" class="card-img-top" alt="Taza">
+                            <div class="card-body">
+                                <h5 class="card-title">Taza</h5>
+                                <p class="card-text">$220.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal14">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100">
+                            <img src="../img/peluche.jfif" class="card-img-top" alt="Peluche">
+                            <div class="card-body">
+                                <h5 class="card-title">Peluche</h5>
+                                <p class="card-text">$470.00</p>
+                                <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modal15">
+                                    Más Info
+                                </button>
+                            </div>
+                        </div>
+                    </div>                    
+                </div><br>
+                
+                <div id="boton" class="d-flex justify-content-end gap-2">
+                    <a id="btnRegresar" href="Inicio.html" class="btn btn-primary btn-lg">Regresar</a>
+                    </div>
+            </section>            
+               </main>
+
+      <footer class="footer-institucional py-4 mt-5">
+          <div class="container">
+            <div class="row g-4 align-items-center">
+              <div class="col-12 col-md-4 text-center text-md-start footer-logo-col">
+                <a href="https://www.escom.ipn.mx/" target="_blank" rel="noopener noreferrer" class="d-inline-block footer-logo-link" title="Sitio oficial de ESCOM" aria-label="Sitio oficial de ESCOM">
+                  <img src="../img/logoESCOM.png" alt="Escuela Superior de Cómputo - IPN" class="footer-logo-escom img-fluid">
+                </a>
+              </div>
+
+              <div class="col-12 col-md-8">
+                <div class="row g-4">
+                  <div class="col-12 col-lg-6">
+                    <h2 class="h6 fw-bold mb-2">Instituto Politécnico Nacional</h2>
+                    <p class="small mb-2">
+                      <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                      Av. Luis Enrique Erro S/N, Unidad Profesional Adolfo López Mateos, Zacatenco, Alcaldía Gustavo A. Madero, C.P. 07738, Ciudad de México.
+                    </p>
+                    <p class="small mb-2">
+                      <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i>
+                      <a href="tel:5557296000" class="footer-link">55 5729 6000</a> /
+                      <a href="tel:5557296300" class="footer-link">55 5729 6300</a>
+                    </p>
+                    <div class="d-flex flex-wrap align-items-center gap-3 footer-iconos">
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=admision@ipn.mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Enviar correo al IPN (admision@ipn.mx)" aria-label="Enviar correo al IPN">
+                        <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://www.facebook.com/ipn.mx/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Facebook IPN" aria-label="Facebook IPN">
+                        <i class="bi bi-facebook" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://x.com/IPN_MX" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="X IPN" aria-label="X IPN">
+                        <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://www.instagram.com/ipn_oficial/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Instagram IPN" aria-label="Instagram IPN">
+                        <i class="bi bi-instagram" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://www.youtube.com/@IPNoficial" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="YouTube IPN" aria-label="YouTube IPN">
+                        <i class="bi bi-youtube" aria-hidden="true"></i>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-lg-6">
+                    <h2 class="h6 fw-bold mb-2">Escuela Superior de Cómputo</h2>
+                    <p class="small mb-2">
+                      <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                      Av. Juan de Dios Bátiz s/n esq. Av. Miguel Othón de Mendizabal, Colonia Lindavista, Alcaldía Gustavo A. Madero, C.P. 07738, Ciudad de México.
+                    </p>
+                    <p class="small mb-2">
+                      <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i>
+                      <a href="tel:5557296000" class="footer-link">55 5729 6000</a> (Ext. 46188)
+                    </p>
+                    <div class="d-flex flex-wrap align-items-center gap-3 footer-iconos">
+                      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=direccion_escom@ipn.mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Enviar correo a ESCOM (direccion_escom@ipn.mx)" aria-label="Enviar correo a ESCOM">
+                        <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://www.facebook.com/escomipnmx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Facebook ESCOM" aria-label="Facebook ESCOM">
+                        <i class="bi bi-facebook" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://x.com/escomunidad" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="X ESCOM" aria-label="X ESCOM">
+                        <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://www.instagram.com/escom_ipn_mx/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Instagram ESCOM" aria-label="Instagram ESCOM">
+                        <i class="bi bi-instagram" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://www.youtube.com/@escom_ipn_mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="YouTube ESCOM" aria-label="YouTube ESCOM">
+                        <i class="bi bi-youtube" aria-hidden="true"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-        </div>
 
-        <!-- Un solo modal reutilizable para todos los productos -->
-        <div class="modal fade" id="modalProducto" tabindex="-1" aria-labelledby="modalProductoLabel" aria-hidden="true">
+            <hr class="border-light border-opacity-25 my-3">
+            <div class="text-center small">
+              <p class="mb-0">Todos los derechos reservados</p>
+            </div>
+          </div>
+        </footer>
+        
+        <div class="modal fade" id="modal1" tabindex="-1" aria-labelledby="modal1Label" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs" id="modalProductoLabel"></h1>
+                        <h1 class="modal-title fs-5" id="modal1Label">Bata de laboratorio</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div class="modal-body" id="modalProductoBody"></div>
+                    <div class="modal-body">
+                        <p>Bata de laboratorio con diseño clásico, confeccionada con tela resistente y cómoda.<br>
+                            Ideal para prácticas escolares y actividades de laboratorio.<br>
+                            Cuenta con botones frontales, bolsillos.<br><br>
+                            <b>Tallas: </b>CH, M, G, EG.<br>
+                            <b>Colores: </b>Blanco y Guinda.
+                        </p>
+                    </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
                     </div>
@@ -38,92 +363,295 @@
             </div>
         </div>
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-        <script>
-            const productosPorId = {};
+        <div class="modal fade" id="modal2" tabindex="-1" aria-labelledby="modal2Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal2Label">Gorra</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Gorra casual con bordado del escudo del IPN en la parte frontal.<br>
+                            Cuenta con visera curva y ajuste posterior para adaptarse cómodamente a diferentes tamaños de cabeza.<br><br>
+                            <b>Tallas: </b>Unitalla.<br>
+                            <b>Colores: </b>Negro, Blanco y Guinda.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div> 
+        
+        <div class="modal fade" id="modal3" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal3Label">Chamarra</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Chamarra universitaria con diseño moderno y detalles representativos del IPN.<br>
+                            Fabricada con materiales resistentes, ideal para protegerse del frío y mostrar el orgullo politécnico.<br><br>
+                            <b>Tallas: </b>CH, M, G, EG.<br>
+                            <b>Colores: </b>Negro, Gris y Guinda.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-            function escaparHtml(texto) {
-                const div = document.createElement('div');
-                div.textContent = texto ?? '';
-                return div.innerHTML;
-            }
+        <div class="modal fade" id="modal4" tabindex="-1" aria-labelledby="modal4Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal4Label">Sudadera</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Sudadera cómoda de estilo universitario, elaborada con tela suave y cálida.<br>
+                            Incluye capucha, bolsa frontal y diseño con el logotipo del IPN.<br>
+                            Perfecta para uso diario.<br><br>
+                            <b>Tallas: </b>CH, M, G, EG.<br>
+                            <b>Colores: </b>Negro, Gris, Blanco y Guinda.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-            function formatearPrecio(valor) {
-                return '$' + Number(valor).toLocaleString('en-US', {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-                });
-            }
+        <div class="modal fade" id="modal5" tabindex="-1" aria-labelledby="modal5Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal5Label">Playera</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Playera universitaria de algodón, ligera y transpirable, con bordado.<br>
+                            Ideal para clases, eventos escolares y actividades cotidianas.<br><br>
+                            <b>Tallas: </b>CH, M, G, EG.<br>
+                            <b>Colores: </b>Negro, Gris, Blanco y Guinda.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-            async function cargarCatalogo() {
-                const contenedor = document.getElementById('contenedor-catalogo');
+        <div class="modal fade" id="modal6" tabindex="-1" aria-labelledby="modal6Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal6Label">Chaleco</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Chaleco universitario ligero y práctico, con diseño institucional y bolsillos funcionales.<br>
+                            Ideal para complementar cualquier atuendo y representar al IPN en diferentes actividades.<br><br>
+                            <b>Tallas: </b>CH, M, G, EG.<br>
+                            <b>Colores: </b>Negro, Gris y Guinda.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                try {
-                    const respuesta = await fetch('../php/obtener_catalogo.php');
-                    if (!respuesta.ok) throw new Error('No se pudo cargar el catálogo');
+        <div class="modal fade" id="modal7" tabindex="-1" aria-labelledby="modal7Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal7Label">Libreta</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Libreta escolar con diseño del IPN, ideal para tomar apuntes, realizar actividades y organizar información.<br>
+                            Cuenta con hojas de gran gramaje y portada resistente.<br><br>
+                            <b># Hojas: </b>100 y 200 hojas.<br>
+                            <b>Tipo </b>Cuadro chico, Cuadro grande, Rayado, Blanco.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                    const catalogo = await respuesta.json();
-                    let html = '';
+        <div class="modal fade" id="modal8" tabindex="-1" aria-labelledby="modal8Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal8Label">Carpeta</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Carpeta escolar con diseño del IPN, fabricada con material resistente para guardar, organizar y transportar documentos, tareas y trabajos.<br>
+                            Ideal para mantener tus apuntes protegidos.<br><br>
+                            <b>Color: </b>Guinda, Negro y Blanco.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                    for (const [categoria, productos] of Object.entries(catalogo)) {
-                        html += `<section><h2>${escaparHtml(categoria)}</h2><div class="row g-4">`;
+        <div class="modal fade" id="modal9" tabindex="-1" aria-labelledby="modal9Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal9Label">Mochila</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Mochila universitaria espaciosa y resistente, diseñada para transportar libros, libretas, dispositivos electrónicos y otros materiales escolares.<br>
+                            Cuenta con compartimentos organizadores y correas ajustables.<br><br>
+                            <b>Color: </b>Guinda y Negro.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                        for (const p of productos) {
-                            productosPorId[p.id_producto] = p;
+        <div class="modal fade" id="modal10" tabindex="-1" aria-labelledby="modal10Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal10Label">Pos-it</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Kit de Notas adhesivas, ideales para organizar pendientes, marcar páginas, escribir recordatorios
+                            y destacar información importante.<br><br>
+                            <b>Nota: </b>8 colores diferentes, 40 por cada color.<br>
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                            let precioHtml = `<p class="card-text">${formatearPrecio(p.precio)}</p>`;
-                            if (p.descuento > 0) {
-                                const precioFinal = p.precio * (1 - p.descuento / 100);
-                                precioHtml = `
-                                    <p class="card-text">
-                                        <span class="text-decoration-line-through text-muted">${formatearPrecio(p.precio)}</span>
-                                        <strong class="text-danger ms-1">${formatearPrecio(precioFinal)}</strong>
-                                        <span class="badge bg-danger ms-1">-${p.descuento}%</span>
-                                    </p>`;
-                            }
+        <div class="modal fade" id="modal11" tabindex="-1" aria-labelledby="modal11Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal11Label">Cartera</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Cartera compacta y funcional.<br>
+                            Cuenta con compartimentos para guardar billetes, tarjetas e identificaciones, combinando practicidad y estilo.<br><br>
+                            <b>Color: </b>Café y Negro.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                            html += `
-                                <div class="col-12 col-md-6 col-lg-4">
-                                    <div class="card h-100">
-                                        <img src="../${escaparHtml(p.imagen)}" class="card-img-top" alt="${escaparHtml(p.nombre)}">
-                                        <div class="card-body">
-                                            <h5 class="card-title">${escaparHtml(p.nombre)}</h5>
-                                            ${precioHtml}
-                                            <button type="button" class="btn btn-primary btn-boton" data-bs-toggle="modal" data-bs-target="#modalProducto" data-id="${p.id_producto}">
-                                                Más Info
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>`;
-                        }
+        <div class="modal fade" id="modal12" tabindex="-1" aria-labelledby="modal12Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal12Label">Pin</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Pin metálico coleccionable con diseños del escudo.<br>
+                            Cuenta con broche de seguridad para colocarlo en mochilas, chamarras, gorras o accesorios.<br><br>
+                            <b>Color: </b>Dorado, Plateado, Negro y Blanco.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                        html += `</div></section><br>`;
-                    }
+        <div class="modal fade" id="modal13" tabindex="-1" aria-labelledby="modal13Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal13Label">Termo</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Termo de acero inoxidable, ideal para transportar bebidas frías o calientes.<br>
+                            Cuenta con tapa hermética y estructura resistente para acompañarte durante tus actividades escolares.<br><br>
+                            <b>Color: </b>Personalizable.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                    contenedor.innerHTML = html;
-                } catch (error) {
-                    contenedor.innerHTML = `<div class="alert alert-danger">Error al cargar el catálogo.</div>`;
-                    console.error(error);
-                }
-            }
+        <div class="modal fade" id="modal14" tabindex="-1" aria-labelledby="modal14Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal14Label">Taza</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Taza de cerámica con diseño exclusivo del IPN, perfecta para disfrutar café, té o cualquier bebida.<br>
+                            Cuenta con asa ergonómica y estampado institucional, ideal para uso personal o como recuerdo.<br><br>
+                            <b>Color: </b>Personalizable.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-            // Llena el modal con los datos del producto seleccionado
-            document.getElementById('modalProducto').addEventListener('show.bs.modal', (evento) => {
-                const id = evento.relatedTarget.dataset.id;
-                const p = productosPorId[id];
-                if (!p) return;
+        <div class="modal fade" id="modal15" tabindex="-1" aria-labelledby="modal15Label" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="modal15Label">Peluche</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Peluche de la mascota oficial del Instituto Politécnico Nacional, el emblemático Burro Blanco.<br>
+                            Elaborado con materiales suaves y agradables al tacto, cuenta con vestimenta representativa del IPN.<br>
+                            Ideal como recuerdo, regalo o artículo de colección para la comunidad politécnica.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                document.getElementById('modalProductoLabel').textContent = p.nombre;
-
-                let contenido = escaparHtml(p.descripcion).replace(/\n/g, '<br>');
-                if (p.tallas || p.colores) contenido += '<br><br>';
-                if (p.tallas) contenido += `<b>Tallas: </b>${escaparHtml(p.tallas)}<br>`;
-                if (p.colores) contenido += `<b>Colores: </b>${escaparHtml(p.colores)}`;
-
-                document.getElementById('modalProductoBody').innerHTML = `<p>${contenido}</p>`;
-            });
-
-            cargarCatalogo();
-        </script>
-    </body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="../JS/carrito.js"></script>
+  </body>
 </html>
+

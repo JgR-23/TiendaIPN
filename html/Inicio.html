@@ -6,50 +6,120 @@
     <title>Página Principal | Control de Inventario IPN</title>
     <link rel="icon" type="image/png" href="../img/Equipo3.jpeg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/principal.css">
 </head>
+
 <body>
 <nav class="navbar navbar-expand-lg navbar-ipn" data-bs-theme="dark">
   <div class="container-fluid">
-    <a class="navbar-brand" href="https://www.ipn.mx/" target="_blank">
-      <img src="../img/Logopoli.png" alt="IPN" width="45" height="45" class="d-inline-block align-text-top">
-    </a>
-    <a class="navbar-brand" href="https://www.escom.ipn.mx/" target="_blank">
-      <img src="../img/logoESCOM.png" alt="ESCOM" width="45" height="45" class="d-inline-block align-text-top">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="https://www.ipn.mx/" target="_blank">
+      <img src="../img/Logopoli.png" alt="IPN" width="45" height="45" class="d-inline-block">
+      <span class="lh-1 text-start">
+        <small class="d-block text-uppercase" style="font-size: 0.65rem; letter-spacing: 0.12em;">Instituto</small>
+        <strong class="d-block" style="font-size: 0.95rem;">POLITÉCNICO NACIONAL</strong>
+      </span>
     </a>
     <a class="d-lg-none ms-auto me-2">
       <img src="../img/Equipo3.jpeg" alt="Equipo" width="40" height="40" class="rounded-circle">
     </a>
+
+    <a id="btnCarrito" href="carrito.html" class="d-none align-items-center text-white text-decoration-none me-2 ms-lg-auto" aria-label="Carrito de compras">
+      <span aria-hidden="true">🛒</span>&nbsp;<span class="badge bg-light text-dark" data-cart-count>0</span>
+    </a>
+
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="Inicio.html">Inicio</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="../html/catalogo.html">Catálogo</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#staticBackdrop">Ingresar</a>
-        </li>
-        <li class="nav-item d-none d-lg-block">
-          <a class="ms-3">
-            <img src="../img/Equipo3.jpeg" alt="Equipo" width="40" height="40" class="rounded-circle">
-          </a>
-        </li>
+    <div class="collapse navbar-collapse flex-lg-grow-0" id="navbarNav">
+      <ul class="navbar-nav ms-auto" id="menuPrincipal">
+        <li class="nav-item"><a class="nav-link" href="Inicio.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+        <li class="nav-item" id="menuSesion" style="visibility:hidden"><a class="nav-link" href="Inicio.html?login=1">Iniciar sesión</a></li>
+        <li class="nav-item d-none d-lg-block"><a class="ms-3"><img src="../img/Equipo3.jpeg" alt="Equipo" width="40" height="40" class="rounded-circle"></a></li>
       </ul>
     </div>
   </div>
 </nav>
 
-  <main class="container my-5">
-    <h1 class="visually-hidden">Página Principal | Control de Inventario IPN</h1>
-
-    <div id="carruselOfertas" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-indicators" id="carrusel-indicadores"></div>
-      <div class="carousel-inner" id="carrusel-items"></div>
+  <section>
+    <div id="carruselOfertas" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4500">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carruselOfertas" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carruselOfertas" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carruselOfertas" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#carruselOfertas" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        <button type="button" data-bs-target="#carruselOfertas" data-bs-slide-to="4" aria-label="Slide 5"></button>
+        <button type="button" data-bs-target="#carruselOfertas" data-bs-slide-to="5" aria-label="Slide 6"></button>
+        <button type="button" data-bs-target="#carruselOfertas" data-bs-slide-to="6" aria-label="Slide 7"></button>
+        <button type="button" data-bs-target="#carruselOfertas" data-bs-slide-to="7" aria-label="Slide 8"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="../img/bata.jfif" class="d-block w-100" alt="Bata de laboratorio">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded">
+            <h5>Bata de Laboratorio</h5>
+            <p><span class="badge bg-danger">20% de Descuento</span> De $500 a solo $400 MXN</p>
+            <a href="catalogo.html?origen=inicio" class="btn btn-sm btn-outline-light">Ver producto</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="../img/chamarra.jfif" class="d-block w-100" alt="Chamarra">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded">
+            <h5>Chamarra</h5>
+            <p><span class="badge bg-danger">10% de Descuento</span> De $1,400 a solo $1,260 MXN</p>
+            <a href="catalogo.html?origen=inicio" class="btn btn-sm btn-outline-light">Ver producto</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="../img/sudadera.jfif" class="d-block w-100" alt="Sudadera">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded">
+            <h5>Sudadera</h5>
+            <p><span class="badge bg-danger">15% de Descuento</span> De $550 a solo $467.50 MXN</p>
+            <a href="catalogo.html?origen=inicio" class="btn btn-sm btn-outline-light">Ver producto</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="../img/playera.jfif" class="d-block w-100" alt="Playera">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded">
+            <h5>Playera</h5>
+            <p><span class="badge bg-danger">10% de Descuento</span> De $270 a solo $243 MXN</p>
+            <a href="catalogo.html?origen=inicio" class="btn btn-sm btn-outline-light">Ver producto</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="../img/mochila.jpg" class="d-block w-100" alt="Mochila">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded">
+            <h5>Mochila</h5>
+            <p><span class="badge bg-danger">15% de Descuento</span> De $900 a solo $765 MXN</p>
+            <a href="catalogo.html?origen=inicio" class="btn btn-sm btn-outline-light">Ver producto</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="../img/taza.jfif" class="d-block w-100" alt="Taza">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded">
+            <h5>Taza</h5>
+            <p><span class="badge bg-danger">10% de Descuento</span> De $220 a solo $198 MXN</p>
+            <a href="catalogo.html?origen=inicio" class="btn btn-sm btn-outline-light">Ver producto</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="../img/termo.jfif" class="d-block w-100" alt="Termo">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded">
+            <h5>Termo grande, ESIME</h5>
+            <p><span class="badge bg-danger">20% de Descuento</span> De $500 a solo $400 MXN</p>
+            <a href="catalogo.html?origen=inicio" class="btn btn-sm btn-outline-light">Ver producto</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="../img/peluche.jfif" class="d-block w-100" alt="Peluche Burrito Blanco">
+          <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded">
+            <h5>Peluche Burrito Blanco</h5>
+            <p><span class="badge bg-danger">10% de Descuento</span> De $470 a solo $423 MXN</p>
+            <a href="catalogo.html?origen=inicio" class="btn btn-sm btn-outline-light">Ver producto</a>
+          </div>
+        </div>
+      </div>
       <button class="carousel-control-prev" type="button" data-bs-target="#carruselOfertas" data-bs-slide="prev">
         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
         <span class="visually-hidden">Previous</span>
@@ -59,22 +129,216 @@
         <span class="visually-hidden">Next</span>
       </button>
     </div>
+  </section>
 
-    <div class="text-center my-5">
-      <h2 class="titulo-ipn">¡Bienvenido al Sistema de Inventario IPN!</h2>
-      <p class="lead">Consulta nuestro catálogo de productos oficiales, revisa las existencias disponibles y descubre las últimas ofertas de la comunidad politécnica.</p>
-    </div>
+  <main class="container my-5">
+    <h1 class="visually-hidden">Página Principal | Control de Inventario IPN</h1>
 
-    <section class="mb-5">
-      <h2 class="text-center mb-4 titulo-ipn">Productos con Existencias Bajas</h2>
-      <div class="row g-4" id="contenedor-bajas"></div>
+    <section id="inicio-bienvenida" class="mb-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-lg-6">
+          <h2 class="titulo-ipn mb-3">¡Bienvenido al Sistema de Inventario IPN!</h2>
+          <p class="lead mb-0">
+            Consulta nuestro catálogo de productos oficiales, revisa las existencias disponibles y descubre las últimas ofertas de la comunidad politécnica.
+          </p>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card h-100 p-4 border-0 shadow-sm">
+            <div class="card-body">
+              <h2 class="h4 titulo-ipn mb-3">Acerca de Nosotros</h2>
+              <p class="card-text mb-0">
+                Somos un proyecto académico desarrollado en la <strong>Escuela Superior de Cómputo (ESCOM)</strong> del <strong>Instituto Politécnico Nacional (IPN)</strong>, enfocado en facilitar la consulta y administración del inventario de artículos institucionales, material de laboratorio, papelería y accesorios para estudiantes, docentes y personal de la comunidad politécnica.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mision-vision-responsabilidad" class="mb-4">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="card h-100 p-4 border-0 shadow-sm">
+            <div class="card-body">
+              <h2 class="h4 titulo-ipn mb-3">Misión</h2>
+              <p class="card-text mb-0">
+                Ofrecer a la comunidad del IPN una plataforma ágil, clara y confiable para consultar productos oficiales y gestionar existencias de manera ordenada, respaldando las actividades académicas y de laboratorio con un servicio accesible y transparente.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="card h-100 p-4 border-0 shadow-sm">
+            <div class="card-body">
+              <h2 class="h4 titulo-ipn mb-3">Visión</h2>
+              <p class="card-text mb-0">
+                Consolidar un sistema de control de inventario moderno y escalable dentro del entorno universitario, que impulse la eficiencia operativa, la disponibilidad oportuna de insumos y el orgullo de pertenecer al Instituto Politécnico Nacional.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="card h-100 p-4 border-0 shadow-sm">
+            <div class="card-body">
+              <h2 class="h4 titulo-ipn mb-3">Responsabilidad</h2>
+              <p class="card-text mb-0">
+                Cuidado en el registro de existencias, atención a los pedidos y apego a las necesidades de la comunidad politécnica.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="identidad-politecnica" class="mb-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-5">
+          <div class="card h-100 p-4 border-0 shadow-sm text-center">
+            <div class="card-body">
+              <h2 class="h4 titulo-ipn mb-3">Identidad Politécnica</h2>
+              <p class="card-text mb-0">
+                Orgullo por representar la excelencia técnica y el espíritu de servicio al servicio de la patria.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <section class="mb-5">
+          <h2 class="text-center mb-4 titulo-ipn">Productos con Existencias Bajas</h2>
+          <div class="row g-4">
+              <div class="col-12 col-md-6 col-lg-4">
+                  <div class="card h-100">
+                      <img src="../img/gorra.jfif" class="card-img-top" alt="Gorra logo IPN">
+                      <div class="card-body">
+                          <h5 class="card-title">Gorra logo IPN</h5>
+                          <p class="card-text">Gorra casual con bordado del escudo del IPN en la parte frontal.</p>
+                          <div class="d-flex justify-content-between align-items-center">
+                              <span class="fw-bold fs-5">$160.00</span>
+                              <span class="badge text-bg-danger">¡Quedan 2 unidades!</span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-4">
+                  <div class="card h-100">
+                      <img src="../img/peluche.jfif" class="card-img-top" alt="Peluche Burrito Blanco">
+                      <div class="card-body">
+                          <h5 class="card-title">Peluche Burrito Blanco</h5>
+                          <p class="card-text">Peluche de la mascota oficial del IPN, elaborado con materiales suaves y vestimenta representativa.</p>
+                          <div class="d-flex justify-content-between align-items-center">
+                              <span class="fw-bold fs-5">$470.00</span>
+                              <span class="badge text-bg-danger">¡Quedan 3 unidades!</span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-4">
+                  <div class="card h-100">
+                      <img src="../img/termo.jfif" class="card-img-top" alt="Termo grande">
+                      <div class="card-body">
+                          <h5 class="card-title">Termo grande, ESIME</h5>
+                          <p class="card-text">Un termo con la identidad de los Cheyennes, equipo representativo de ESIME.</p>
+                          <div class="d-flex justify-content-between align-items-center">
+                              <span class="fw-bold fs-5">$500.00</span>
+                              <span class="badge text-bg-danger">¡Queda 1 unidad!</span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-4">
+                  <div class="card h-100">
+                      <img src="../img/chaleco.jfif" class="card-img-top" alt="Chaleco">
+                      <div class="card-body">
+                          <h5 class="card-title">Chaleco</h5>
+                          <p class="card-text">Chaleco institucional con el escudo del IPN, ideal para las épocas de frío.</p>
+                          <div class="d-flex justify-content-between align-items-center">
+                              <span class="fw-bold fs-5">$1,100.00</span>
+                              <span class="badge text-bg-danger">¡Quedan 2 unidades!</span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-4">
+                  <div class="card h-100">
+                      <img src="../img/mochila.jpg" class="card-img-top" alt="Mochila">
+                      <div class="card-body">
+                          <h5 class="card-title">Mochila</h5>
+                          <p class="card-text">Mochila resistente con compartimentos para laptop, libretas y material de estudio.</p>
+                          <div class="d-flex justify-content-between align-items-center">
+                              <span class="fw-bold fs-5">$900.00</span>
+                              <span class="badge text-bg-danger">¡Quedan 4 unidades!</span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-4">
+                  <div class="card h-100">
+                      <img src="../img/cartera.jfif" class="card-img-top" alt="Cartera">
+                      <div class="card-body">
+                          <h5 class="card-title">Cartera</h5>
+                          <p class="card-text">Cartera con el escudo del IPN, práctica para llevar tus tarjetas y efectivo.</p>
+                          <div class="d-flex justify-content-between align-items-center">
+                              <span class="fw-bold fs-5">$250.00</span>
+                              <span class="badge text-bg-danger">¡Quedan 5 unidades!</span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+    <section id="categorias-rapidas" class="mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+          <span class="text-uppercase small fw-semibold text-muted d-block">Explora la tienda</span>
+          <h2 class="titulo-ipn mb-0">Categorías del Catálogo</h2>
+        </div>
+        <a href="catalogo.html?origen=inicio" class="text-decoration-none small fw-semibold">Ver todo el catálogo &rarr;</a>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-sm-6 col-lg-4">
+          <a href="catalogo.html?origen=inicio#ropa" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="../img/chamarra.jfif" class="card-img-top" alt="Ropa">
+              <div class="card-body py-3">
+                <h3 class="h6 card-title mb-0 text-dark">Ropa</h3>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4">
+          <a href="catalogo.html?origen=inicio#papeleria" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="../img/libreta.jfif" class="card-img-top" alt="Papelería">
+              <div class="card-body py-3">
+                <h3 class="h6 card-title mb-0 text-dark">Papelería</h3>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4">
+          <a href="catalogo.html?origen=inicio#accesorios" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="../img/gorra.jfif" class="card-img-top" alt="Accesorios">
+              <div class="card-body py-3">
+                <h3 class="h6 card-title mb-0 text-dark">Accesorios</h3>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
     </section>
 
     <div class="text-center my-5">
-      <a href="catalogo.html" class="btn btn-lg btn-ipn me-3" role="button">Ver Catálogo</a>
-      <button type="button" class="btn btn-lg btn-outline-ipn" data-bs-toggle="modal" data-bs-target="#staticBackdrop">Ingresar</button>
-
-      <!-- Modal (pendiente de conectar el login) -->
+      
+      
       <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog">
           <div class="modal-content">
@@ -84,29 +348,30 @@
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
-            <div class="modal-body text-start">
-              <form class="row g-3 needs-validation" novalidate>
+            <div class="modal-body">
+               <form id="formLogin" class="row g-3" novalidate>
+                <input type="hidden" name="acceso" value="cliente">
+                <div id="loginError" class="alert alert-danger" role="alert" hidden></div>
 
-                <!-- Usuario -->
                 <div class="col-12">
                   <label for="usuario" class="form-label">Usuario</label>
-                  <input type="text" class="form-control" id="usuario" name="usuario" minlength="3" required>
-                  <div class="invalid-feedback">
-                    El usuario debe tener mínimo 3 caracteres.
-                  </div>
+                  <input type="text" class="form-control" id="usuario" name="usuario" maxlength="20" autocomplete="username">
+                  <div class="invalid-feedback" id="usuario-error"></div>
                 </div>
 
-                <!-- Contraseña -->
                 <div class="col-12">
                   <label for="password" class="form-label">Contraseña</label>
-                  <input type="password" class="form-control" id="password" name="password" minlength="8" required>
-                  <div class="invalid-feedback">
-                    La contraseña debe tener mínimo 8 caracteres.
-                  </div>
+                  <input type="password" class="form-control" id="password" name="password" maxlength="20" autocomplete="current-password">
+                  <div class="invalid-feedback" id="password-error"></div>
                 </div>
 
                 <div class="col-12">
                   <button class="btn btn-ipn" type="submit">Ingresar</button>
+                </div>
+
+                <div class="col-12">
+                  <p class="mb-0">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+                  <p class="mb-0 mt-2 small">¿Eres personal de la tienda? <a href="personal.html">Acceso de personal</a></p>
                 </div>
               </form>
             </div>
@@ -114,9 +379,91 @@
         </div>
       </div>
     </div>
+
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../js/inicio.js"></script>
+ <footer class="footer-institucional py-4 mt-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-4 text-center text-md-start footer-logo-col">
+          <a href="https://www.escom.ipn.mx/" target="_blank" rel="noopener noreferrer" class="d-inline-block footer-logo-link" title="Sitio oficial de ESCOM" aria-label="Sitio oficial de ESCOM">
+            <img src="../img/logoESCOM.png" alt="Escuela Superior de Cómputo - IPN" class="footer-logo-escom img-fluid">
+          </a>
+        </div>
+
+        <div class="col-12 col-md-8">
+          <div class="row g-4">
+            <div class="col-12 col-lg-6">
+              <h2 class="h6 fw-bold mb-2">Instituto Politécnico Nacional</h2>
+              <p class="small mb-2">
+                <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                Av. Luis Enrique Erro S/N, Unidad Profesional Adolfo López Mateos, Zacatenco, Alcaldía Gustavo A. Madero, C.P. 07738, Ciudad de México.
+              </p>
+              <p class="small mb-2">
+                <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i>
+                <a href="tel:5557296000" class="footer-link">55 5729 6000</a> /
+                <a href="tel:5557296300" class="footer-link">55 5729 6300</a>
+              </p>
+              <div class="d-flex flex-wrap align-items-center gap-3 footer-iconos">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=admision@ipn.mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Enviar correo al IPN (admision@ipn.mx)" aria-label="Enviar correo al IPN">
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.facebook.com/ipn.mx/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Facebook IPN" aria-label="Facebook IPN">
+                  <i class="bi bi-facebook" aria-hidden="true"></i>
+                </a>
+                <a href="https://x.com/IPN_MX" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="X IPN" aria-label="X IPN">
+                  <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.instagram.com/ipn_oficial/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Instagram IPN" aria-label="Instagram IPN">
+                  <i class="bi bi-instagram" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.youtube.com/@IPNoficial" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="YouTube IPN" aria-label="YouTube IPN">
+                  <i class="bi bi-youtube" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <h2 class="h6 fw-bold mb-2">Escuela Superior de Cómputo</h2>
+              <p class="small mb-2">
+                <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                Av. Juan de Dios Bátiz s/n esq. Av. Miguel Othón de Mendizabal, Colonia Lindavista, Alcaldía Gustavo A. Madero, C.P. 07738, Ciudad de México.
+              </p>
+              <p class="small mb-2">
+                <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i>
+                <a href="tel:5557296000" class="footer-link">55 5729 6000</a> (Ext. 46188)
+              </p>
+              <div class="d-flex flex-wrap align-items-center gap-3 footer-iconos">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=direccion_escom@ipn.mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Enviar correo a ESCOM (direccion_escom@ipn.mx)" aria-label="Enviar correo a ESCOM">
+                  <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.facebook.com/escomipnmx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Facebook ESCOM" aria-label="Facebook ESCOM">
+                  <i class="bi bi-facebook" aria-hidden="true"></i>
+                </a>
+                <a href="https://x.com/escomunidad" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="X ESCOM" aria-label="X ESCOM">
+                  <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.instagram.com/escom_ipn_mx/" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Instagram ESCOM" aria-label="Instagram ESCOM">
+                  <i class="bi bi-instagram" aria-hidden="true"></i>
+                </a>
+                <a href="https://www.youtube.com/@escom_ipn_mx" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="YouTube ESCOM" aria-label="YouTube ESCOM">
+                  <i class="bi bi-youtube" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-light border-opacity-25 my-3">
+      <div class="text-center small">
+        <p class="mb-0">Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../JS/inicio.js"></script>
+    <script src="../JS/carrito.js"></script>
 </body>
 </html>

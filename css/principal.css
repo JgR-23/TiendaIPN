@@ -1,3 +1,9 @@
+html,
+body {
+    overscroll-behavior: none;
+    overflow-x: clip;
+}
+
 body {
     background: linear-gradient(to bottom, #6d0c2e 0%, #f8f9fa 25%, #f8f9fa 75%, #6d0c2e 100%);
     background-attachment: fixed;
@@ -38,6 +44,7 @@ body {
 .carousel-item img {
     height: 400px;
     object-fit: contain;
+    background-color: #704f5e;
 }
 
 .card-img-top {
@@ -45,25 +52,95 @@ body {
     object-fit: cover;
 }
 
-h3{
+h3 {
     color: black;
 }
 
-/* Botones anterior y siguiente */
+
 #carruselOfertas .carousel-control-prev-icon,
 #carruselOfertas .carousel-control-next-icon {
     filter: invert(1) grayscale(100%);
 }
 
-/* Indicadores inferiores */
+
 #carruselOfertas .carousel-indicators button {
     background-color: black;
     opacity: 0.5;
 }
 
-/* Indicador de la imagen activa */
+
 #carruselOfertas .carousel-indicators .active {
     background-color: black;
     opacity: 1;
 }
 
+
+#carruselOfertas .carousel-caption {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 360px;
+    bottom: 2.2rem;
+    padding: .6rem 1rem;
+}
+
+#carruselOfertas .carousel-caption h5 {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: .25rem;
+}
+
+#carruselOfertas .carousel-caption p {
+    font-size: .85rem;
+    margin-bottom: .4rem;
+}
+
+@media (max-width: 575.98px) {
+    .carousel-item img {
+        height: 240px;
+    }
+}
+
+
+.footer-institucional {
+    background-color: #6d0c2e;
+    color: #ffffff;
+    border-top: 3px solid #c5a880;
+}
+
+.footer-logo-escom {
+    max-height: 110px;
+    width: auto;
+}
+
+@media (min-width: 768px) {
+    .footer-logo-col {
+        border-right: 1px solid rgba(255, 255, 255, 0.25);
+        padding-right: 1.5rem;
+    }
+}
+
+.footer-link {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.footer-link:hover {
+    color: #f3d5de;
+}
+
+.footer-iconos {
+    font-size: 1.35rem;
+}
+
+.footer-icon-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.footer-icon-link:hover {
+    color: #f3d5de;
+    transform: translateY(-2px);
+}

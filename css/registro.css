@@ -1,0 +1,80 @@
+:root {
+    --guinda: #6d0c2e;
+    --guinda-oscuro: #52091f;
+}
+
+body {
+    background: linear-gradient(to bottom, #6d0c2e 0%, #f8f9fa 25%, #f8f9fa 75%, #6d0c2e 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+.titulo-ipn {
+    color: var(--guinda);
+}
+
+.tarjeta {
+    --bs-card-border-width: 3px;
+    --bs-card-border-color: var(--guinda);
+    --bs-card-border-radius: 1rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.btn-ipn {
+    background-color: var(--guinda);
+    color: #fff;
+    border: 2px solid var(--guinda);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-ipn:hover,
+.btn-ipn:active {
+    background-color: var(--guinda-oscuro);
+    border-color: var(--guinda-oscuro);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-ipn:focus-visible {
+    box-shadow: 0 0 0 0.25rem rgba(109, 12, 46, 0.35);
+}
+
+.btn-outline-ipn {
+    background-color: transparent;
+    color: var(--guinda);
+    border: 2px solid var(--guinda);
+}
+
+.btn-outline-ipn:hover {
+    background-color: var(--guinda);
+    color: #fff;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--guinda);
+    box-shadow: 0 0 0 0.25rem rgba(109, 12, 46, 0.25);
+}
+
+.enlace-ipn {
+    color: var(--guinda);
+    font-weight: 600;
+}
+
+.enlace-ipn:hover {
+    color: var(--guinda);
+}
+
+.form-check-input:checked {
+    background-color: var(--guinda);
+    border-color: var(--guinda);
+}
+
+.footer-ipn {
+    color: #fff;
+}
+
+#datosConfirmacion p {
+    margin-bottom: 0.35rem;
+    overflow-wrap: anywhere;
+}
