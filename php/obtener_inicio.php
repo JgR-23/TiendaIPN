@@ -1,6 +1,7 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/imagenes.php';
 
 // 1. Productos con oferta activa para el carrusel
 $sqlOfertas = "
@@ -28,7 +29,7 @@ while ($fila = $resOfertas->fetch_assoc()) {
         'precio'        => $precio,
         'descuento'     => $descuento,
         'precio_oferta' => round($precio * (1 - $descuento / 100), 2),
-        'imagen'        => $fila['imagen']
+        'imagen' => rutaImagenPublica($fila['imagen'])
     ];
 }
 
@@ -56,7 +57,8 @@ while ($fila = $resBajas->fetch_assoc()) {
         'precio'      => (float) $fila['precio'],
         'existencia'  => (int) $fila['existencia'],
         'descripcion' => $fila['descripcion'],
-        'imagen'      => $fila['imagen']
+        'imagen' => rutaImagenPublica($fila['imagen'])
+
     ];
 }
 

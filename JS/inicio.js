@@ -4,11 +4,12 @@
   // =========================================================
   // 1. CARGA DINÁMICA DE OFERTAS Y EXISTENCIAS BAJAS (BD)
   // =========================================================
-  function escaparHtml(texto) {
-    const div = document.createElement('div');
-    div.textContent = texto ?? '';
-    return div.innerHTML;
-  }
+// Escapa también comillas, porque el texto se usa dentro de atributos (alt="...")
+    function escaparHtml(texto) {
+    return String(texto ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+    }
 
   function formatearPrecio(valor) {
     return '$' + Number(valor).toLocaleString('en-US', {
@@ -47,7 +48,12 @@
         items.innerHTML = ofertas.map((o, i) => `
           <div class="carousel-item ${i === 0 ? 'active' : ''}">
             <img src="../${escaparHtml(o.imagen)}" class="d-block w-100" alt="${escaparHtml(o.nombre)}">
-            <div class="carousel-caption d-none d-md-block">
+            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded">
+            <h5>${escaparHtml(o.nombre)}</h5>
+            <p><span class="badge bg-danger">${o.descuento}% de Descuento</span>
+                De ${formatearPrecio(o.precio)} a solo ${formatearPrecio(o.precio_oferta)} MXN</p>
+            <a href="catalogo.html?origen=inicio" class="btn btn-sm btn-outline-light">Ver producto</a>
+            </div>
               <h3>${escaparHtml(o.nombre)} (-${o.descuento}%)<br>
               ${formatearPrecio(o.precio_oferta)}</h3>
             </div>
