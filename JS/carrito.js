@@ -4,6 +4,7 @@
   const moneda = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
 
   let sesion = { tipo: 'visitante', usuario: '', rol: '' };
+  let sesionLista = false;
   let clave = 'carritoIPN_invitado';
 
   function archivoActual() {
@@ -107,7 +108,12 @@
       const cuerpo = tarjeta.querySelector('.card-body');
       if (!titulo || !precioTxt || !cuerpo) return;
 
-      const precio = parseFloat(precioTxt.textContent.replace(/[$,\s]/g, ''));
+      // Evita duplicar el botón si ya se agregó en esta tarjeta
+      if (cuerpo.querySelector('[data-btn-carrito]')) return;
+
+      const precio = tarjeta.dataset.precio
+        ? parseFloat(tarjeta.dataset.precio)
+        : parseFloat(precioTxt.textContent.replace(/[$,\s]/g, ''));
       if (isNaN(precio)) return;
 
       if (sesion.tipo !== 'cliente') {
@@ -115,6 +121,7 @@
         enlace.href = 'Inicio.html?login=1';
         enlace.className = 'btn btn-outline-primary ms-2';
         enlace.textContent = 'Agregar al carrito';
+        enlace.dataset.btnCarrito = '1';
         cuerpo.appendChild(enlace);
         return;
       }
@@ -123,6 +130,7 @@
       boton.type = 'button';
       boton.className = 'btn btn-outline-primary ms-2';
       boton.textContent = 'Agregar al carrito';
+      boton.dataset.btnCarrito = '1';
       boton.addEventListener('click', function () {
         agregar({
           id: titulo.textContent.trim(),
@@ -259,8 +267,14 @@
     dibujarCarrito();
   });
 
+  // Se vuelve a ejecutar en cuanto catalogo.js termina de pintar las tarjetas
+  document.addEventListener('catalogo:cargado', function () {
+    if (sesionLista) prepararCatalogo();
+  });
+
   document.addEventListener('DOMContentLoaded', async function () {
     await leerSesion();
+    sesionLista = true;
     construirMenu();
     if (!protegerCarrito()) return;
     actualizarNumero();
