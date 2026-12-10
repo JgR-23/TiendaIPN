@@ -1,5 +1,6 @@
 <?php
 require_once("config.php");
+require_once("imagenes.php");
 
 verificarAdmin();
 
@@ -73,50 +74,19 @@ if ($metodo === "POST") {
 
     
 
+        // La imagen se guarda en img/ y en la BD queda "img/<archivo>"
     $imagen = "";
 
     if (
         isset($_FILES["imagen"]) &&
         $_FILES["imagen"]["error"] !== UPLOAD_ERR_NO_FILE
     ) {
-
-        if ($_FILES["imagen"]["error"] !== UPLOAD_ERR_OK) {
-            responder(["error" => true, "mensaje" => "Error al subir imagen."], 400);
-        }
-
-        if ($_FILES["imagen"]["size"] > 5 * 1024 * 1024) {
-            responder(["error" => true, "mensaje" => "La imagen supera los 5 MB."], 400);
-        }
-
-        $tiposPermitidos = [
-            "image/jpeg" => "jpg",
-            "image/png" => "png",
-            "image/webp" => "webp"
-        ];
-
-        $mime = mime_content_type($_FILES["imagen"]["tmp_name"]);
-
-        if (!isset($tiposPermitidos[$mime])) {
-            responder(["error" => true, "mensaje" => "Formato de imagen no permitido."], 400);
-        }
-
-        $carpeta = "../img/productos/";
-
-        if (!is_dir($carpeta)) {
-            mkdir($carpeta, 0755, true);
-        }
-
-        $imagen = bin2hex(random_bytes(16)) . "." . $tiposPermitidos[$mime];
-
-        if (!move_uploaded_file(
-            $_FILES["imagen"]["tmp_name"],
-            $carpeta . $imagen
-        )) {
-            responder(["error" => true, "mensaje" => "No se pudo guardar la imagen."], 500);
+        try {
+            $imagen = guardarImagenProducto($_FILES["imagen"], $codigo, 5 * 1024 * 1024);
+        } catch (RuntimeException $e) {
+            responder(["error" => true, "mensaje" => $e->getMessage()], 400);
         }
     }
-
-
     
 
     $sql = "INSERT INTO productos
@@ -140,8 +110,10 @@ if ($metodo === "POST") {
         $imagen
     );
 
-    if (!mysqli_stmt_execute($stmt)) {
-
+    try {
+        mysqli_stmt_execute($stmt);
+    } catch (mysqli_sql_exception $e) {
+        borrarImagenProducto($imagen);
         responder([
             "error" => true,
             "mensaje" => "No se pudo registrar el producto. Comprueba que el código no esté repetido."

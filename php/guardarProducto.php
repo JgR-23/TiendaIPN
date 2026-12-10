@@ -1,6 +1,7 @@
 <?php
 header("Content-Type: application/json; charset=utf-8");
 require_once("config.php");
+require_once("imagenes.php");
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     echo json_encode(["ok" => false, "mensaje" => "Método no permitido."]);
@@ -32,36 +33,6 @@ if (
     exit;
 }
 
-if (!isset($_FILES["imagen"]) || $_FILES["imagen"]["error"] !== UPLOAD_ERR_OK) {
-    echo json_encode(["ok" => false, "mensaje" => "Debes seleccionar una imagen válida del producto."]);
-    exit;
-}
-
-$archivo = $_FILES["imagen"];
-$nombreOriginal = basename($archivo["name"]);
-
-if (!preg_match('/^[\w\-. ]{1,80}\.(jpe?g|jfif|png|webp)$/i', $nombreOriginal)) {
-    echo json_encode(["ok" => false, "mensaje" => "Nombre o extensión de imagen no permitida."]);
-    exit;
-}
-
-if ($archivo["size"] > 2 * 1024 * 1024) {
-    echo json_encode(["ok" => false, "mensaje" => "La imagen no debe superar los 2 MB."]);
-    exit;
-}
-
-$carpetaImg = realpath(__DIR__ . "/../img");
-if ($carpetaImg === false) {
-    echo json_encode(["ok" => false, "mensaje" => "No se encontró la carpeta de imágenes."]);
-    exit;
-}
-
-$destino = $carpetaImg . DIRECTORY_SEPARATOR . $nombreOriginal;
-if (!move_uploaded_file($archivo["tmp_name"], $destino)) {
-    echo json_encode(["ok" => false, "mensaje" => "Error al guardar el archivo de imagen."]);
-    exit;
-}
-
 $stmtCat = mysqli_prepare($conexion, "SELECT id_categoria FROM categorias WHERE nombre = ? LIMIT 1");
 mysqli_stmt_bind_param($stmtCat, "s", $categoria);
 mysqli_stmt_execute($stmtCat);
@@ -73,17 +44,35 @@ if (!$filaCat) {
 }
 $idCategoria = (int) $filaCat["id_categoria"];
 
+// Revisar el código antes de guardar la imagen, para no dejar archivos sueltos
+$stmtCodigo = mysqli_prepare($conexion, "SELECT id_producto FROM productos WHERE codigo = ? LIMIT 1");
+mysqli_stmt_bind_param($stmtCodigo, "s", $codigo);
+mysqli_stmt_execute($stmtCodigo);
+if (mysqli_fetch_assoc(mysqli_stmt_get_result($stmtCodigo))) {
+    echo json_encode(["ok" => false, "mensaje" => "Ya existe un producto con ese código."]);
+    exit;
+}
+
+// Guarda el archivo en img/ y obtiene la ruta "img/<archivo>" para la BD
+try {
+    $rutaImagen = guardarImagenProducto($_FILES["imagen"] ?? [], $codigo, 2 * 1024 * 1024);
+} catch (RuntimeException $e) {
+    echo json_encode(["ok" => false, "mensaje" => $e->getMessage()]);
+    exit;
+}
+
 $precioNum = (float) $precio;
 $existenciasNum = (int) $existencias;
 
-$stmt = mysqli_prepare(
-    $conexion,
-    "INSERT INTO productos (codigo, nombre, id_categoria, precio, existencia, descripcion, imagen) VALUES (?, ?, ?, ?, ?, ?, ?)"
-);
-mysqli_stmt_bind_param($stmt, "ssidiss", $codigo, $nombre, $idCategoria, $precioNum, $existenciasNum, $descripcion, $nombreOriginal);
-
-if (mysqli_stmt_execute($stmt)) {
-    echo json_encode(["ok" => true]);
-} else {
+try {
+    $stmt = mysqli_prepare(
+        $conexion,
+        "INSERT INTO productos (codigo, nombre, id_categoria, precio, existencia, descripcion, imagen) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    );
+    mysqli_stmt_bind_param($stmt, "ssidiss", $codigo, $nombre, $idCategoria, $precioNum, $existenciasNum, $descripcion, $rutaImagen);
+    mysqli_stmt_execute($stmt);
+    echo json_encode(["ok" => true, "imagen" => $rutaImagen]);
+} catch (mysqli_sql_exception $e) {
+    borrarImagenProducto($rutaImagen);
     echo json_encode(["ok" => false, "mensaje" => "Error al guardar el producto (revisa si el código ya existe)."]);
 }

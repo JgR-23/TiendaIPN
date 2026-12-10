@@ -666,8 +666,13 @@ function rutaImagen(nombre) {
         return valor;
     }
 
-    return "../img/productos/" + encodeURIComponent(valor);
+// En la BD se guarda "img/<archivo>"; los registros viejos solo traen el nombre
+if (!valor.includes("/")) {
+    return "../img/" + encodeURIComponent(valor);
 }
+
+     return "../" + valor;
+ }
 
 async function cargarAdministrador() {
     try {
